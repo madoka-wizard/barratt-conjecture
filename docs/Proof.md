@@ -1,108 +1,140 @@
 # Proof map
 
-The [draft](../paper/barratt-conjecture.pdf) constructs a class
-$x \in \pi_{102}(X)$ and proves that $16x = 0$ but $8x \ne 0$.
-The key contradiction is on the Adams $E_2$-page. If $8x = 0$, a
-class with a prescribed coefficient must survive to $E_3$. Proposition 4
-shows that both candidates support a nonzero differential.
+The [draft](../paper/barratt-conjecture.pdf) and the Lean proof construct
+a class $`x \in \pi_{102}(X)`$ from a fourfold Samelson product. They use
+different obstructions to rule out $8x=0$. The draft uses an Adams
+differential in the extended square. Lean shows that a cup product on a
+mapping cone would have to be both zero and nonzero.
 
-The draft cites the [calculations](../paper/barratt-calculations.pdf)
-as [C]. The calculations cite the draft as [P]. Both figure numbers
-refer to the draft.
+For the transfer and the two Adams charts, see the [argument in the
+draft](Paper.md). All Lean names below are in the `Barratt` namespace.
 
-## A class in dimension 102
+## The space and the statement
 
-Section 1 of the draft sets $A = \Sigma^{19}\mathbb{H}\mathrm{P}^2$
-and takes $Y$ to be the cofiber of multiplication by $4$ on $A$.
-Then $\Sigma Y = X$. The Moore factor gives $`4\mathrm{id}_X = 0`$,
-and $`H_{24}(X;\mathbb{Z}) \cong \mathbb{Z}/4`$ shows that the order
-is exactly $4$.
-
-Grbić and Wu's power map theorem makes the sixteenth power on
-$JY \simeq \Omega X$ null on the fourth James stage. The first cells
-outside that stage have dimension $115$, so $16\pi_{102}(X) = 0$.
-
-A fourfold Samelson product gives a class $\widetilde{x} \in \pi_{101}(JY)$
-whose image under $J(q)$ is null, where $q\colon Y \to \Sigma A$ is the
-pinch map. Its adjoint is the class $x$.
-
-## Two James projections
-
-Suppose $8x = 0$. Then $\widetilde{x}$ extends to
-$f\colon P^{102}(8) \to JY$. Section 2 applies the James–Hopf map and
-pinches the second factor of each pair. With $W = Y \wedge \Sigma A$,
-the first two stable James projections of the resulting map are
+[`Space.lean`](../Barratt/Space.lean#L89-L130) defines the quaternionic
+projective plane by right lines in quaternionic three-space and the mod-four
+Moore space by the reduced cone of the fourth power map on the circle.
+The construction uses the suspension model
 
 $$
-\alpha\colon P^{102}(8) \to W,
-\qquad w\colon P^{102}(8) \to W \wedge W.
+Z = \Sigma^{17}(P^2(4) \wedge \mathbb{H}\mathrm{P}^2),
+\qquad Y = \Sigma Z,
+\qquad X = \Sigma Y.
 $$
 
-- **Lemma 1.** The coefficient $w_{12}$ in the image of the top cell
-  is $1$ modulo $2$. Section 1 of [C] relates it to the coefficient
-  of the word $\mathsf{ccab}$ on the bottom cell by the shuffle
-  relation, a cellular edge relation and the Bockstein. In the
-  commutator expansion, only the reverse permutation sends
-  $\mathsf{bacc}$ to $\mathsf{ccab}$.
-- **Lemma 2.** The map $\alpha$ has Adams filtration at least $4$.
-  The nullity of $J(q)\widetilde{x}$ gives a lift to the
-  $56$-skeleton of $(S/8)\wedge W$. Its cells reduce the calculation
-  to sphere stems $46$ through $55$ in filtrations $0$ through $3$.
-  Section 2 of [C] proves the vanishing marked in Figure 1.
+[`IdentityOrder`](../Barratt/Conjecture.lean#L63-L71) expresses exact order
+by based nullhomotopies of multiples of the identity. For a locally compact
+space and a positive order, [`identityOrder_iff`](../Barratt/Conjecture.lean#L67-L70)
+identifies this with the order of the identity class in the mapping space.
+[`Conjecture`](../Barratt/Conjecture.lean#L74-L78) quantifies over
+all primes and all positive homotopy degrees.
 
-## The transfer
+[`Paper.P21`](../Barratt/Paper/Space.lean#L12-L25) uses a cone on the
+$20$-sphere. The attaching map represents four times the identity.
+[`Paper.homeo`](../Barratt/Paper/Homeo.lean#L80-L88) moves the suspension
+coordinates into this Moore factor. It preserves the basepoint and induces
+[`Paper.iso`](../Barratt/Paper/Homotopy.lean#L18-L25) on the homotopy
+groups. The [identity class](../Barratt/Paper/Theorem.lean#L12-L33)
+on the smash product uses this suspension presentation.
 
-Write $`\mathcal{D}_2 V = (V \wedge V)_{hC_2}`$ for the extended square
-and $p_W$ for the inclusion of the fiber into $\mathcal{D}_2 W$.
-In Section 3, Lemma 3 uses the James and Snaith splittings to pass
-from filtration at least $4$ for $\alpha$ to filtration at least $3$
-for $p_W w$.
+## Constructing the class
 
-Truncating the Adams tower at filtration $3$ now kills $p_W w$ while
-retaining the coefficient $w_{12} = 1$. Exactness gives a transfer
-preimage. Reducing the Moore factor modulo $2$ gives a class in the
-extended square of
+1. [The Hopf cone](../Barratt/Projective/HopfCell.lean#L346)
+   models the projective plane. The [two-cone map](../Barratt/Geometry/DeltaCell.lean#L280-L291)
+   and the [paired blocks](../Barratt/Geometry/Phi.lean#L280-L323)
+   give a sphere of dimension $100$ and its Moore extension.
+2. The [loop construction](../Barratt/Loops/Samelson.lean) realizes
+   the commutator on ordinary loop families. The two fillings agree along
+   their common boundary. [Gluing them](../Barratt/Sphere/Glue.lean#L49)
+   gives [`Actual.x`](../Barratt/Sphere/ActualSphere.lean#L62-L70).
+3. [`Actual.in_kernel`](../Barratt/Sphere/ActualFiber.lean#L88-L91)
+   proves that pinching the lower Moore cell kills this class for
+   every choice of the first filling.
+
+## Why the eighth multiple survives
+
+Suppose $8x=0$. To fix the orientation, [`Hit.extend`](../Barratt/Hit/Strips.lean#L30-L43)
+extends a representative of the adjoint of $-x$ over $P^{102}(8)$.
+The following steps all concern that hypothetical extension.
+
+| Step | Lean source | Conclusion |
+| --- | --- | --- |
+| Read the word | [`Hit.word_formula`](../Barratt/Hit/Word.lean#L254) | The actual loop word reduces to an ordered word with reversed orientation. |
+| Detect parity | [`Hit.Extension.odd`](../Barratt/Hit/Odd.lean#L31) | The mod-four edge relation and the Bockstein force an odd coefficient of `dcab`. |
+| Form the cone | [`Pairing.forced_square`](../Barratt/Pairing/Self.lean#L48-L58) | A class $u$ in degree $48$ has trivial first three positive squares and a nonzero product with its eighth square. |
+| Check the cone | [`Pairing.cone_test`](../Barratt/Eight.lean#L30) | The cone satisfies the finiteness, gap and top-degree hypotheses of the secondary operation. |
+| Apply the obstruction | [`Sym.Zone.Test.product`](../Barratt/Stable/Product.lean#L71) | The same product is a coboundary. |
+
+The contradiction proves [`Actual.eight_nonzero`](../Barratt/Eight.lean#L50-L51).
+Neither the exponent bound nor the exact order of the identity is a
+hypothesis of this result.
+
+### The secondary operation
+
+The lower squares vanish in degrees $49$ through $51$. The contradiction
+concerns the cup product in degree $104$.
 
 $$
-U = \Sigma^{48}((S/2) \wedge C \wedge C),
-\qquad C = S \cup_{\nu} e^4,
+\mathrm{Sq}^i u = 0 \quad (1 \le i \le 3),
+\qquad u \smile \mathrm{Sq}^8 u \ne 0.
 $$
 
-where $S$ denotes the sphere spectrum. The mod-two image of the transfer
-preimage must survive to $E_3$ after reduction. Lemma 1 forces its
-coefficient on $ut$ to be $1$.
+The [Alexander–Spanier cochains](../Barratt/AS/Basic.lean) provide the
+geometric input. The [secondary calculation](../Barratt/Sym/Theta/Product.lean#L23)
+reduces the correction term to this cup product. Its vanishing depends on
+controlling the indeterminacy.
 
-## The Adams differential
+- [`Steen.Cert.exact0`, `exact1` and `exact2`](../Barratt/Steenrod/Verified.lean#L40-L55)
+  prove exactness of the relevant part of a free Steenrod resolution
+  through internal degree $58$. The [tables and checks](../Barratt/Steenrod/Certificates/)
+  are Lean terms. Kernel reduction verifies the finite data.
+- [`Resolution/Module.lean`](../Barratt/Resolution/Module.lean#L326-L329)
+  passes from one cell to finite modules. [`Stable/Finish.lean`](../Barratt/Stable/Finish.lean#L397-L411)
+  realizes the two required stages of the resolution.
+- [`Stable/Compare.lean`](../Barratt/Stable/Compare.lean#L424-L440)
+  eliminates the four error terms. [`Stable/Product.lean`](../Barratt/Stable/Product.lean)
+  returns the conclusion to the original cochains.
 
-Section 3 of [C] computes the filtration-zero group in degree $104$.
-In the notation of Section 4 of the draft,
+## The two exact orders
 
-$$
-E_2^{0,104}(\mathcal{D}_2 U) = \mathbb{F}_2\{\xi,\zeta\},
-\qquad \xi = ut + \ell r,
-\qquad \zeta = \ell^2 + r^2.
-$$
+[`Fold.four`](../Barratt/Fold/Four.lean#L30-L38) constructs a nullhomotopy
+of four times the identity. The [height argument](../Barratt/Height/Reach.lean#L359)
+represents every class under consideration by a loop family and
+[reduces the word length to five](../Barratt/Height/Five.lean#L421).
+The [power bounds](../Barratt/Height/Upper.lean#L24-L37)
+give two implications.
 
-Only $\xi$ and $\xi+\zeta$ have the required coefficient. The smash
-square construction realizes $\zeta$, so $d_2(\zeta)=0$. Proposition 4
-uses a map from $S^{97}\cup_{\nu^2}e^{104}$ and naturality to obtain
+- Four times the identity is zero, so $16$ kills the homotopy group.
+  Together with $8x \ne 0$, this gives order $16$ for the class and
+  exponent $16$ for the group.
+- If twice the identity were zero, $8$ would kill the group.
+  The same class rules this out. The identity therefore has order $4$.
 
-$$
-d_2(\xi) = d_2(\xi+\zeta) = (Q^{49}u)h_2^2 \ne 0.
-$$
+[`four_cell`](../Barratt/FourCell.lean#L42-L46) combines the conclusions
+on the suspension model. [`Paper.main`](../Barratt/Paper/Theorem.lean#L77-L81)
+states the exact orders and exponent on the smash product.
+[`MainResults.lean`](../Barratt/MainResults.lean) checks the additive form
+and the full quantifiers of the conjecture.
 
-Section 4 of [C] detects the target with a normalized bar cycle.
-Section 5 gives a second test with three lambda coefficients. Section 6
-accounts for the six dots at stem $103$ and filtration $2$ in Figure 2.
-The [algebraic checks](Development.md) cover the target and the chart data.
-The attaching map $\nu^2$ supplies the geometric input for the arrow.
+## Further results and scope
 
-Neither candidate survives to $E_3$. Thus $8x \ne 0$, and the upper
-bound from Section 1 gives $\mathrm{ord}(x)=16$.
+[`Paper.smash_refutation`](../Barratt/Paper/Family.lean#L24-L34)
+refutes the conjecture even for smash products of this Moore space with
+a connected space.
+The [double-loop power map](../Barratt/DoubleLoop/Strong.lean#L62-L75)
+and the [two versions for maps](../Barratt/DoubleLoop/Maps.lean#L50-L61)
+also fail. The question for the Moore space alone remains open in the draft.
 
-## Cohen's obstruction
+[`Cohen.earliest`](../Barratt/Cohen/Stage.lean#L38-L44) identifies the
+fourth James stage as the first on which the eighth power survives.
+[`Cohen.Shuffle.looped_min`](../Barratt/Cohen/Looped.lean#L33-L36)
+gives the corresponding result for loops in finite James stages.
+This filtration counts letters in a James word. Section 5 of the draft
+uses the number of points in a labelled configuration. The Lean results
+here do not identify these two filtrations.
 
-Section 5 of the draft applies the theorem to the fourth configuration
-quotient. Proposition 5 evaluates Cohen's obstruction on a sphere and
-obtains $8\widetilde{x} \ne 0$. The obstruction has order $2$, and the
-inclusion $\mathcal{F}_4 \to \Omega^2 X$ has order $16$.
+The [comparison lemmas](../Barratt/Comparison/Conditional.lean) follow
+the stable argument in the draft under explicit geometric hypotheses.
+In particular, [`Actual.eight_ne_one`](../Barratt/Comparison/Fundamental.lean#L86)
+takes comparison data. The unconditional proof uses
+[`Actual.eight_nonzero`](../Barratt/Eight.lean#L50) instead.

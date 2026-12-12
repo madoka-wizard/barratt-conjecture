@@ -1,6 +1,80 @@
 # Development
 
-## Reproducible environment
+## Lean build
+
+Install [Elan](https://github.com/leanprover/elan). Run the following
+commands at the repository root.
+
+```sh
+lake exe cache get
+lake --wfail build
+```
+
+[`lean-toolchain`](../lean-toolchain) selects Lean 4.31.0-rc2.
+[`lakefile.toml`](../lakefile.toml) pins the only direct dependency,
+[Mathlib at `6923f2f`](https://github.com/leanprover-community/mathlib4/commit/6923f2f17585e9f2ef76e10ad91efe1b9cb8500d).
+[`lake-manifest.json`](../lake-manifest.json) records the transitive
+dependencies. Keep all three files together.
+
+The cache command fetches dependency artifacts. The initial local build
+also checks the [finite certificates](../Barratt/Steenrod/Certificates/).
+On a machine with limited memory, set `LEAN_NUM_THREADS=2` before the
+build. Lake reuses unchanged modules on subsequent builds.
+
+### Focused targets
+
+| Target | What it checks |
+| --- | --- |
+| `lake build Barratt.Eight` | The lower bound, including the cochain argument and resolution certificates |
+| `lake build Barratt.FourCell` | Both exact orders and the refutation on the suspension model |
+| `lake build Barratt.Paper.Theorem` | The statement on the smash product in the paper |
+| `lake build Barratt.MainResults` | The additive bound and the conjecture with quantifiers expanded |
+| `lake build Barratt.Cohen.Looped` | The looped James filtration |
+| `lake build Barratt.Audit` | The full public library and its transitive axiom check |
+
+`import Barratt.MainResults` suffices for the main theorem.
+[`Barratt.lean`](../Barratt.lean) also exposes the additional results and
+conditional comparisons. Neither import runs the audit.
+
+### Axioms and hypotheses
+
+The default build includes [`Barratt/Audit.lean`](../Barratt/Audit.lean).
+It enumerates the declarations in the imported `Barratt` modules and uses
+`Lean.collectAxioms` to check their transitive dependencies. An axiom
+outside `propext`, `Classical.choice` and `Quot.sound` fails the build.
+
+To inspect the statements and individual axiom lists after building, run
+
+```sh
+lake env lean Audit.lean
+```
+
+The [detailed report script](../Audit.lean) queries the types of key
+declarations and prints axiom dependencies for $507$ selected names.
+A theorem may take hypotheses even when it uses no additional axioms.
+Compare [the conditional reduction](../Barratt/Comparison/Fundamental.lean#L86)
+with [the unconditional proof](../Barratt/Eight.lean#L50-L51).
+
+### Source layout
+
+| Directory | Contents |
+| --- | --- |
+| [Paper](../Barratt/Paper/) | The Moore cone on the $20$-sphere, the based homeomorphism and the theorem on the smash product |
+| [Topology](../Barratt/Topology/), [Projective](../Barratt/Projective/), [Geometry](../Barratt/Geometry/) | Cubes, suspensions, the Hopf cone and the paired sphere construction |
+| [Samelson](../Barratt/Samelson/), [Loops](../Barratt/Loops/), [Sphere](../Barratt/Sphere/) | Commutators, ordinary loop families, the witness and its projection |
+| [AS](../Barratt/AS/), [Hit](../Barratt/Hit/), [Pairing](../Barratt/Pairing/) | Alexander–Spanier cochains, word coefficients and the nonzero cup product |
+| [Sym](../Barratt/Sym/), [Stable](../Barratt/Stable/) | Cohomology operations and the secondary obstruction |
+| [Steenrod](../Barratt/Steenrod/), [Resolution](../Barratt/Resolution/) | Finite resolution certificates and the passage to larger modules |
+| [Height](../Barratt/Height/), [Fold](../Barratt/Fold/) | The exponent bound and the nullhomotopy of the fourth multiple |
+| [James](../Barratt/James/), [Cellular](../Barratt/Cellular/), [Cohen](../Barratt/Cohen/), [DoubleLoop](../Barratt/DoubleLoop/) | James constructions, cell dimensions, stage orders and double-loop power maps |
+| [Comparison](../Barratt/Comparison/) | The stable diagrams and their explicit hypotheses |
+
+## Python calculations
+
+The Lean build reads neither the Python scripts nor the chart output.
+The following commands reproduce the numerical results and illustrations
+in the [draft](../paper/barratt-conjecture.pdf) and
+[appendix](../paper/barratt-calculations.pdf).
 
 The calculations require Python 3.9 or later and use only the standard
 library. The two PDFs and the TeX files for both charts are tracked, so
@@ -18,7 +92,7 @@ The first command reads [`sphere.json`](../scripts/sphere.json) and writes
 The second prints the word check and a table of dimensions and product
 ranks. The last command checks that the figures match the committed versions.
 
-## Focused checks
+### Focused checks
 
 | Calculation | Implementation | Expected result |
 | --- | --- | --- |
@@ -45,7 +119,7 @@ rank refers to multiplication on the entire source group. Figure 2 draws
 only selected products. In the cellular calculation, $(r,j)$ records a
 differential from cell degree $j$ to $j-r$ after removing the shift of $96$.
 
-## Chart conventions
+### Chart conventions
 
 The axes are stem $t-s$ and Adams filtration $s$. In `sphere.json`
 each rank entry gives the stem, filtration and dimension. A product entry
@@ -56,12 +130,12 @@ For Figure 2 the letters `o`, `l`, `r` and `t` in the scripts denote
 $u,\ell,r,t$ in the paper. A final `0` or `1` selects the lower or
 upper Moore cell. The scripts subtract $48$ from the indices of the
 $Q$-operations. The arrow in Figure 2 records Proposition 4 of the
-[draft](../paper/barratt-conjecture.pdf). See the [proof map](Proof.md)
+[draft](../paper/barratt-conjecture.pdf). See the [argument in the draft](Paper.md)
 for the role of the geometric argument.
 
-## Optional comparisons
+### Optional comparisons
 
-### Sphere data
+#### Sphere data
 
 The bundled extract comes from J. F. Baer's tables for $S^{64}$,
 [Data 2.3 and 2.4](https://arxiv.org/abs/2609.23984). To compare it
@@ -78,7 +152,7 @@ with `sphere.json`. The first two lines of [`checks.txt`](../scripts/checks.txt)
 record the original digests under the names `baer_rank.csv` and
 `baer_compositions.csv`. The remaining lines can be reproduced offline.
 
-### Smaller Moore spaces
+#### Smaller Moore spaces
 
 ```sh
 python scripts/charts.py --shifts

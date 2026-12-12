@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.tex text eol=lf
 *.pdf binary
+*.lean text eol=lf
+Barratt/Steenrod/Certificates/Book.lean linguist-generated=true
+Barratt/Steenrod/Certificates/Pivot[0-2].lean linguist-generated=true
