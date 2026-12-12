@@ -14,8 +14,8 @@ refer to the draft.
 
 Section 1 of the draft sets $A = \Sigma^{19}\mathbb{H}\mathrm{P}^2$
 and takes $Y$ to be the cofiber of multiplication by $4$ on $A$.
-Then $\Sigma Y = X$. The Moore factor gives $4\mathrm{id}_X = 0$,
-and $H_{24}(X;\mathbb{Z}) \cong \mathbb{Z}/4$ shows that the order
+Then $\Sigma Y = X$. The Moore factor gives $`4\mathrm{id}_X = 0`$,
+and $`H_{24}(X;\mathbb{Z}) \cong \mathbb{Z}/4`$ shows that the order
 is exactly $4$.
 
 Grbić and Wu's power map theorem makes the sixteenth power on
@@ -52,7 +52,7 @@ $$
 
 ## The transfer
 
-Write $\mathcal{D}_2 V = (V \wedge V)_{hC_2}$ for the extended square
+Write $`\mathcal{D}_2 V = (V \wedge V)_{hC_2}`$ for the extended square
 and $p_W$ for the inclusion of the fiber into $\mathcal{D}_2 W$.
 In Section 3, Lemma 3 uses the James and Snaith splittings to pass
 from filtration at least $4$ for $\alpha$ to filtration at least $3$
