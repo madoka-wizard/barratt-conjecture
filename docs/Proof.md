@@ -98,7 +98,7 @@ The [algebraic checks](Development.md) cover the target and the chart data.
 The attaching map $\nu^2$ supplies the geometric input for the arrow.
 
 Neither candidate survives to $E_3$. Thus $8x \ne 0$, and the upper
-bound from Section 1 gives $\operatorname{ord}(x)=16$.
+bound from Section 1 gives $\mathrm{ord}(x)=16$.
 
 ## Cohen's obstruction
 

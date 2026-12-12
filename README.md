@@ -10,7 +10,7 @@ quaternionic projective plane. The main theorem states that
 
 $$
 X = P^{21}(4) \wedge \mathbb{H}\mathrm{P}^2,
-\qquad \operatorname{ord}(\mathrm{id}_X) = 4,
+\qquad \mathrm{ord}(\mathrm{id}_X) = 4,
 \qquad \exp \pi_{102}(X) = 16.
 $$
 
