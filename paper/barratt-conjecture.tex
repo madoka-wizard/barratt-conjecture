@@ -26,6 +26,10 @@
 \newtheorem*{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{prop}[lemma]{Proposition}
+\newtheorem*{claim}{Claim}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\theoremstyle{plain}
 \newcommand{\F}{\mathbb F_2}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\A}{\mathcal A}
@@ -56,6 +60,8 @@
 \author[A.~Kuzminskiy]{Artem~Kuzminskiy}
 \author[R.~Mikhailov]{Roman~Mikhailov}
 \author[A.~Semidetnov]{Artem~Semidetnov}
+\subjclass[2020]{55Q52, 55P40, 55Q15, 55T15}
+\AddToHook{cmd/@setsubjclass/before}{\small}
 \begin{document}
 \begin{abstract}
 Let $X=P^{21}(4)\sm\HP^2$ be the smash product of the mod-four
@@ -64,11 +70,17 @@ $\id_X$ has order four and that $\pi_{102}X$ has exponent sixteen,
 contradicting Barratt's conjecture.
 \end{abstract}
 \maketitle
+\enlargethispage{1.25\baselineskip}
+\vspace{-1.2\baselineskip}
 
 \section*{Introduction}
-Let $X$ be a suspension whose identity map has order $p^r$ under
-suspension addition. If $u\colon S^j\to X$ is a suspension map, then
-$u$ respects the pinch maps and hence
+Every suspension $\Sigma Z$ is a co-$H$-space via the pinch map
+$\Sigma Z\to\Sigma Z\vee\Sigma Z$. For any based space $Y$, this map
+induces addition on the set $[\Sigma Z,Y]$ of based homotopy classes.
+
+Let $X=\Sigma Z$ and suppose that $\id_X$ has order $p^r$ under
+suspension addition. If $u\colon S^j\to X$ is the suspension of some
+map $S^{j-1}\to Z$, then $u$ respects the pinch maps and hence
 \[
              p^r u=(p^r\id_X)\circ u=0.
 \]
@@ -86,16 +98,18 @@ their report for the 1978 Aarhus symposium \cite[\S5(d)]{CMN}.
 $p^r$ under suspension addition, then $p^{r+1}\pi_j X=0$ for every $j$.}
 \smallskip
 
-More generally, for a map $f\colon\Sigma^2 Z\to B$ of order $p^r$,
+More generally, for a map $f\colon\Sigma^2 Z\to Y$ of order $p^r$,
 the conjecture asserts that $p^{r+1}$ annihilates the image of
 $f_*$ on homotopy groups. The strong form asserts that the composite
-of $\Omega^2 f$ with the $p^{r+1}$-st power map on $\Omega^2 B$
+of $\Omega^2 f$ with the $p^{r+1}$-st power map on $\Omega^2 Y$
 is nullhomotopic \cite[p.~2232]{GW}. For $f=\id_X$, this requires
 the $p^{r+1}$-st power map on $\Omega^2 X$ to be nullhomotopic.
 Jie Wu described Cohen's approach to this form of the conjecture
 on \textsc{Algtop-L} in January 2022 \cite{Wu}.
+See also \cite{CMW}, which develops Cohen's combinatorial program
+in the case of Moore spaces.
 
-Write $P^k(q)=S^{k-1}\cup_q e^k$. According to Paul Selick
+Write $P^k(m)=S^{k-1}\cup_{m} e^k$. According to Paul Selick
 \cite[\S2]{Selick}, Cohen, Moore and Neisendorfer began working
 together at the Institute for Advanced Study in the autumn of 1976.
 Their initial goal was to prove Barratt's conjecture for
@@ -106,6 +120,11 @@ Neisendorfer proved the upper bound~\cite{Neis}.
 Cohen later came to doubt the general conjecture but still expected
 it to hold for the smash product of a Moore space with any connected
 space \cite{List,Selick}.
+We show that Barratt's conjecture fails even for this class of spaces.
+
+For a suspension $X$, let $\ord(\id_X)$ denote the order of the
+identity map in the group $[X,X]$. For an abelian group $G$, let
+$\exp G$ denote its exponent.
 
 \begin{theorem}
 The double suspension $X=P^{21}(4)\sm\HP^2$ satisfies
@@ -114,32 +133,44 @@ The double suspension $X=P^{21}(4)\sm\HP^2$ satisfies
 \]
 \end{theorem}
 
-The conjectured bound for $X$ is eight. The theorem leaves open
-both the case of $P^{21}(4)$ alone and the existence of a uniform
-exponent for the homotopy groups of $X$.
-
 We construct $x\in\pi_{102}X$ from a fourfold Samelson product.
 If $8x=0$, a James--Hopf map and a transfer give a class in
 filtration zero that must survive to $E_3$ in the Adams spectral
 sequence of an extended square. We show that its $d_2$ is nonzero.
-In \S\ref{program} we identify $8x$, under adjunction, with the
-value of Cohen's obstruction on a sphere.
+In \S\ref{program}, we show how our result fits into Cohen's program
+for tackling Barratt's conjecture.
+
+\begin{remark}
+Our counterexample is not minimal. We can show that Barratt's
+conjecture fails for many spaces of the form $P^k(4)\sm\HP^2$.
+We chose $k=21$ because this is the case for which we found
+the shortest proof.
+\end{remark}
+
+\subsection*{Formal verification}
+The main theorem has been formally verified in Lean~4. The accompanying
+GitHub repository~\cite{GitHub} contains the formalization and detailed
+commentary on the calculations.
+
+\subsection*{AI use statement}
+We used AI tools to help identify the counterexample and draft the manuscript.
 
 \clearpage
 \section{A class in dimension 102}\label{classsec}
-Let $A=\Sigma^{19}\HP^2$ and form the cofibration
-$A\xrightarrow{4}A\xrightarrow{j}Y\xrightarrow{q}\Sigma A$,
-so $\Sigma Y=X$. We write $S$ for the sphere spectrum and $V^k$ for
+Let $Z=P^{19}(4)\sm\HP^2$, so that $X=\Sigma^2 Z$.
+Put $A=\Sigma^{19}\HP^2$ and consider the cofibration
+$A\xrightarrow{4}A\xrightarrow{j}\Sigma Z\xrightarrow{q}\Sigma A$.
+We write $S$ for the sphere spectrum and $V^k$ for
 the $k$-fold smash power of $V$. We omit $\Sigma^\infty$ in stable
 formulas.
 With $\nu$ the stable quaternionic Hopf map, we have
 \[
  C=S\cup_\nu e^4,\qquad D=S/4,\qquad
- A\simeq_{\rm st}\Sigma^{23}C,\qquad Y\simeq_{\rm st}\Sigma^{23}(D\sm C).
+ A\simeq_{\rm st}\Sigma^{23}C,\qquad \Sigma Z\simeq_{\rm st}\Sigma^{23}(D\sm C).
 \]
 
-The four generators of $\widetilde H_*(Y;\F)$, indexed by degree,
-satisfy the following relations.
+The four generators of $\widetilde H_*(\Sigma Z;\F)$, indexed by degree,
+are related as follows.
 \[
 \begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=3pt}]
 \node (a) at (0,0) {$\word a_{23}$};
@@ -154,6 +185,9 @@ satisfy the following relations.
 \]
 The horizontal arrows represent the second Bockstein on the Moore
 factor, and the vertical arrows are dual to $\SQ^4$ on $\HP^2$.
+Outside the diagram we drop the indices, identify $\widetilde H_*A$ with
+$\F\{\word a,\word c\}$ via $j$, and write words for tensors, as in
+$H_*(J(\Sigma Z))\cong\operatorname{Tens}(\widetilde H_*(\Sigma Z))$.
 
 To prove $4\id_D=0$, take cellular maps $D\xrightarrow{\rho}S/2
 \xrightarrow{\iota}D$ of degrees $(1,2)$ and $(2,1)$ on the bottom
@@ -161,51 +195,57 @@ and top cells. The maps $\iota\rho-2\id_D$ and $2\id_{S/2}$
 factor through the respective top cells by classes in $\pi_1D$
 and $\pi_1(S/2)$. Both groups have order two, and
 $\iota_*\colon\pi_1(S/2)\to\pi_1D$ is zero.
-Thus $4\id_D=2\iota\rho=0$. By Freudenthal,
+Thus $4\id_D=2\iota\rho=\iota(2\id_{S/2})\rho=0$. By Freudenthal,
 $4\id_{P^{21}(4)}=0$, hence $4\id_X=0$.
 Since $H_{24}(X;\Z)=\Z/4$, the order of $\id_X$ is four.
 
-The adjoint of $\id_X$ is the inclusion $Y\to JY\simeq\Omega X$,
+The adjoint of $\id_X$ is the inclusion $\Sigma Z\to J(\Sigma Z)\simeq\Omega X$,
 which also has order four.
 By Grbi\'c and Wu \cite[Theorem~1.3(1)]{GW} with $p=r=t=2$,
-the sixteenth power map on $JY$ is null on $J_4Y$.
-Since $JY$ has no cells outside $J_4Y$ below dimension $115$,
-it follows that $16\pi_{101}JY=0$.
+the sixteenth power map on $J(\Sigma Z)$ is null on $J_4(\Sigma Z)$.
+Since $J(\Sigma Z)$ has no cells outside $J_4(\Sigma Z)$ below dimension $115$,
+it follows that $16\pi_{101}J(\Sigma Z)=0$.
 
-The two cones on $\nu$ in $C^2$ define a map $\delta\colon S^4\to C^2$
-of degrees $(1,-1)$ on the two $4$-cells. These degrees determine
+Both $4$-cells of $C^2$ are cones on $\nu$ attached to the bottom cell;
+gluing them along $\nu$ gives $\delta\colon S^4\to C^2$ of degrees $(1,-1)$
+on the two $4$-cells. These degrees determine
 $\delta$ since $\pi_4S=0$. Place the two copies of $C^2$ in
 $\delta\sm\delta$ in positions $1,3$ and $2,4$ of $C^4$.
 Suspending by $92$ gives $\varphi\colon S^{100}\to A^4$.
 Since the bottom cell of $A^4$ has dimension $92$, Freudenthal
 gives a unique unstable representative, which is a suspension.
-The permutation $(12)(34)$ interchanges the copies of $\delta$,
-and $(13)(24)$ changes the sign of each. Both preserve the orientation
+We write a permutation $\tau$ of $\{1,\dots,n\}$ as $[\tau(1)\cdots \tau(n)]$.
+It acts on an $n$-fold smash power by moving the factor in position
+$\tau(i)$ to position $i$, and on maps out of that power by
+precomposition. The permutation $\perm{2143}$ interchanges the copies
+of $\delta$, and $\perm{3412}$ changes the sign of each. Both preserve the orientation
 of the suspension coordinates, so both fix $\varphi$.
 
 Let $L=[[[1,2],3],4]$ and $M=[[1,2],[3,4]]$ be Samelson products
 of the inclusions $A\to JA$. Antisymmetry and Jacobi give
 \[
- L(12)=-L,\qquad M=L-L(34),\qquad M(13)(24)=-M .
+ L\perm{2134}=-L,\qquad M=L-L\perm{1243},\qquad M\perm{3412}=-M .
 \]
-Permutations act by precomposition. The commutator identities descend
+The commutator identities descend
 from the product to the smash since the suspended product splits and
-repeated inputs factor through reduced diagonals. Thus
-$2L\varphi=M\varphi$ and $4L\varphi=0$.
+repeated inputs factor through reduced diagonals. Since $\perm{2143}$
+fixes $\varphi$, $L\perm{1243}\varphi=L\perm{2134}\varphi=-L\varphi$, so
+$M\varphi=2L\varphi$. Since $\perm{3412}$ fixes $\varphi$,
+$M\varphi=-M\varphi$, hence $4L\varphi=2M\varphi=0$.
 
 In Milnor's free simplicial group model for $J$
 \cite[Theorem~2.1.1]{AWW}, the kernel $N$ of $J(q)$ contains $JA$.
-The mixed Samelson product $L'\colon Y\sm A^3\to JY$, with $j$ on
+The mixed Samelson product $L'\colon\Sigma Z\sm A^3\to J(\Sigma Z)$, with $j$ on
 the last three factors, takes values in $N$. Put $R=P^{101}(4)$.
 Smashing $\varphi$ with $D$ in the first factor and applying
-Freudenthal gives $\Phi\colon R\to Y\sm A^3$. Since $4L\varphi=0$,
+Freudenthal gives $\Phi\colon R\to\Sigma Z\sm A^3$. Since $4L\varphi=0$,
 we can extend $L\varphi$ to $\lambda\colon R\to JA$.
 The maps $L'\Phi$ and $J(j)\lambda$ agree on the bottom sphere of $R$.
 \[
 \begin{tikzcd}[row sep=1.8em,column sep=3.3em]
  S^{100}\ar[r,"\varphi"]\ar[d,hook] & A^4\ar[r,"L"]\ar[d,"j\sm\id_{A^3}"] &
  JA\ar[d,hook]\\
- R\ar[r,"\Phi"'] & Y\sm A^3\ar[r,"L'"'] & N
+ R\ar[r,"\Phi"'] & \Sigma Z\sm A^3\ar[r,"L'"'] & N
 \end{tikzcd}
 \qquad
 \begin{tikzcd}[row sep=1.8em,column sep=3.3em]
@@ -213,55 +253,60 @@ The maps $L'\Phi$ and $J(j)\lambda$ agree on the bottom sphere of $R$.
  R\ar[ur,plane,"\lambda" description]\ar[r,"J(j)\lambda"'] & N
 \end{tikzcd}
 \]
-For the pinch $p\colon R\to S^{101}$, exactness of the Puppe sequence
+For the pinch $\kappa\colon R\to S^{101}$, exactness of the Puppe sequence
 \[
- \pi_{101}N\xrightarrow{p^*}[R,N]\longrightarrow\pi_{100}N
+ \pi_{101}N\xrightarrow{\kappa^*}[R,N]\longrightarrow\pi_{100}N
 \]
-gives a class $\widetilde x$ with $p^*\widetilde x=L'\Phi-J(j)\lambda$.
-We use the same notation for its image in $\pi_{101}JY$.
+gives a class $\widetilde x$ with $\kappa^*\widetilde x=L'\Phi-J(j)\lambda$.
+We use the same notation for its image in $\pi_{101}J(\Sigma Z)$.
 Then $J(q)\widetilde x\simeq *$. Let $x\in\pi_{102}X$ be its adjoint.
 
 \clearpage
 \section{Two James projections}\label{jamessec}
 Suppose $8x=0$. Then $\widetilde x$ extends to a map
-$f\colon P=P^{102}(8)\to JY$. The James--Hopf map $H_2$ lists
-pairs $(i,j)$ with $i<j$ in lexicographic order
-\cite[Definition~3.1.1]{AWW}. Applying $q$ to the second factor
-of each pair gives a map $g$ with
+$f\colon P=P^{102}(8)\to J(\Sigma Z)$. We derive a contradiction in \S\ref{diffsec}.
+The James--Hopf map $H_2$ lists pairs $(i,j)$ with $i<j$ in lexicographic order
+\cite[Definition~3.1.1]{AWW}.
+
+Set $W=\Sigma Z\sm\Sigma A\simeq_{\rm st}\Sigma^{47}(D\sm C^2)$ and define
 \[
-  W=Y\sm\Sigma A\simeq_{\rm st}\Sigma^{47}(D\sm C^2),\qquad
-  g=J(1\sm q)H_2 f\colon P\longrightarrow JW .
+  g\colon P\xrightarrow{f}J(\Sigma Z)\xrightarrow{H_2}J(\Sigma Z\sm\Sigma Z)
+    \xrightarrow{J(1\sm q)}J(\Sigma Z\sm\Sigma A)=JW .
 \]
-Let $r_1$ denote stable evaluation and $r_n=r_1H_n$ the stable
-James projection that sums the increasing $n$-tuples \cite{James}.
-The first two projections of $g$ are
+In the stable category, the James splitting gives
+$JW\simeq\bigvee_{n\ge 1}W^n$ (see~\cite{James}).
+Write $r_n$ for the projection onto the $n$th summand.
+Then $r_n=r_1H_n$, where $r_1$ projects $J(W^n)$ onto its
+first summand. The first two projections of $g$ are
 \[
       \alpha=r_1g\colon P\longrightarrow W,\qquad
       w=r_2g\colon P\longrightarrow W^2 .
 \]
-Number the $C$-factors in $W^2$ by $1,2\mid3,4$. In the mod-two image
-of the top class of $P$ under $w$, let $w_{12}$ be the coefficient
-of the tensor with upper $C$-cells in positions $1,2$ and bottom cells
-elsewhere.
+For a suspension of $D\sm C^2$ or $(S/2)\sm C^2$, let $e_{ij}$
+($i,j\in\{0,1\}$) be the mod-two class of the bottom Moore cell times the cells
+of dimensions $4i$ and $4j$ in the two factors~$C$. Let $w_{12}$ be the
+coefficient of $e_{11}\otimes e_{00}$ in the mod-two image of the top class
+of $P$ under~$w$.
 
 \begin{lemma}\label{coefficient}
 The coefficient $w_{12}$ is one.
 \end{lemma}
 \begin{proof}
-For any $f\colon P\to JY$, $w_{12}$ equals the coefficient of
-$\word{ccab}$ in the image of the bottom generator of $P$ under
-$f_*$, modulo two \cite[\S1]{Calc}. To compute it, use
-$p^*\widetilde x=L'\Phi-J(j)\lambda$. The second term contributes
-no $\word b$. In $\Phi$, choosing the upper $C$-cells in positions
-$3,4$ gives $\word{bacc}$ once. In the commutator expansion,
-$4321$ is the only permutation with the first input last.
-It sends $\word{bacc}$ to $\word{ccab}$.
+For any $f\colon P\to J(\Sigma Z)$, $w_{12}$ equals, modulo two, the coefficient of
+$\word{ccab}$ in the image of the bottom generator of $P$ under $f_*$
+\cite[\S1]{Calc}. We use $\kappa^*\widetilde x=L'\Phi-J(j)\lambda$. The
+second term factors through $JA$ and contributes no $\word b$. In $\Phi$,
+upper cells in the $C$-factors $3,4$ of $C^4$ give $\word{bacc}$ once.
+Since $\word b$ comes only from input~$1$, only monomials with input~$1$
+last contribute to $\word{ccab}$; in the commutator expansion this is only
+$\perm{4321}$, which sends $\word{bacc}$ to $\word{ccab}$.
 \end{proof}
 
 We work at the prime two. Write
 $E_2^{s,t}(V)=\Ext_{\A}^{s,t}(H^*V,\F)$ for the Adams term in
-stem $t-s$, using reduced cohomology. Denote the Adams filtration
-by $F^s$.
+stem $t-s$, using reduced cohomology. Put $H=H\F$ and
+$I=\fib(S\to H)$; a stable map to $V$ lies in $F^s$ if it lifts to
+$I^s\sm V$.
 
 \begin{lemma}\label{gap}
 $\alpha\in F^4[P,W]$.
@@ -282,38 +327,35 @@ $102-j$, with $47\le j\le56$. By Figure~\ref{fig:gap} and
 \]
 The long exact sequences in $\Ext$ give the same vanishing in
 stem $102$ for the skeleton. Convergence of the Adams spectral
-sequence \cite[Ch.~2]{Rav} gives the result.
+sequence \cite[Theorem~2.1.1(b)]{Rav} gives the result.
 \end{proof}
 
 \begin{figure}[!hb]
 \centering
-\input{sphere-chart}
-\caption{The sphere $E_2$-page. The box is the range used in
-Lemma~\ref{gap}. Lines show $h_0,h_1,h_2$ products. Data from Baer
-\cite[Data 2.3--2.4]{Baer} for $S^{64}$ in the stable range.}\label{fig:gap}
+\input{sphere-chart}%
+\caption{The stable Adams $E_2$-page of the sphere spectrum. The box is the range used in
+Lemma~\ref{gap}. Lines show $h_0,h_1,h_2$ products~\cite[2.3--2.4]{Baer}.}\label{fig:gap}
 \end{figure}
 
 \clearpage
 \section{From the James splitting to the transfer}\label{transfersec}
-Write $Q=\Omega^\infty\Sigma^\infty$ and $\D V=(V^2)_{hC_2}$, where
-$C_2$ interchanges the factors. Let $p_V\colon V^2\to\D V$ be the inclusion of the fiber over a point
-of $BC_2$. For the stabilization $E\colon JW\to QW$, the James and
+Write $\mathcal Q=\Omega^\infty\Sigma^\infty$ and $\D V=(V^2)_{hC_2}$, where
+$C_2$ interchanges the factors. Let $i_V\colon V^2\to\D V$ be the inclusion of the fiber over a point
+of $BC_2$. For $e,e'\in H_*(V;\F)$ write $ee'=i_{V*}(e\otimes e')$; then $ee'=e'e$ and
+$e^2=Q^{|e|}e$, where $Q^i$ are the Dyer--Lashof operations. For the stabilization $E\colon JW\to\mathcal Q W$, the James and
 Snaith splittings give the commutative square \cite[Corollary~8.4]{CMT}
 \[
 \begin{tikzcd}[row sep=1.15em,column sep=3.6em]
  \Sigma^\infty JW\ar[r,"\Sigma^\infty E"]\ar[d,"r_2"'] &
-     \Sigma^\infty QW\ar[d,"\mathrm{pr}_2"]\\
- W^2\ar[r,"p_W"'] & \D W .
+     \Sigma^\infty\mathcal Q W\ar[d,"\mathrm{pr}_2"]\\
+ W^2\ar[r,"i_W"'] & \D W .
 \end{tikzcd}
 \]
 Since the first cells of $JW$ outside $J_2W$ have dimension $141$,
 $g$ factors through $J_2W$. There $r_2$ is the quotient by $W$.
 
-Put $H=H\F$ and $I=\fib(S\to H)$. A stable map to $V$ has filtration
-at least $s$ if it lifts to $I^s\sm V$.
-
 \begin{lemma}\label{good}
-$p_Ww$ has Adams filtration at least three.
+$i_Ww\in F^3$.
 \end{lemma}
 \begin{proof}
 By the square, it suffices to show that $\Sigma^\infty(Eg)$ has
@@ -324,22 +366,25 @@ For a spectrum $V$ concentrated in degrees at least $47$, put
 $B=\Omega^\infty V$ and form the homotopy pullback
 \[
 \begin{tikzcd}[row sep=1.1em,column sep=3em]
- \mathcal R(V)\ar[r]\ar[d] & \Sigma^\infty B\ar[d,"\epsilon"]\\
+ \mathcal E(V)\ar[r]\ar[d] & \Sigma^\infty B\ar[d,"\epsilon"]\\
  I\sm V\ar[r] & V .
 \end{tikzcd}
 \]
-Write $F(V)=\fib(\epsilon)$. We claim that if a map between such
-spectra induces zero on mod-two homology, then its image under
-$\mathcal R$ induces zero through degree $102$.
+Write $K(V)=\fib(\epsilon)$.
+\begin{claim}
+Let $V\to V'$ be a map of such spectra that induces zero on
+$H_*(-;\F)$. Then $\mathcal E(V)\to\mathcal E(V')$ is zero on
+$H_i(-;\F)$ for all $i\le102$.
+\end{claim}
 
-The unit is a section of the infinite loop map $QB\to B$.
+The unit is a section of the infinite loop map $\mathcal Q B\to B$.
 Multiplication gives a natural equivalence
-$QB\simeq B\times\Omega^\infty F(V)$. By Freudenthal,
-$F(V)$ vanishes below degree $92$. Through degree $102$ the product
+$\mathcal Q B\simeq B\times\Omega^\infty K(V)$. By Freudenthal,
+$K(V)$ vanishes below degree $92$. Through degree $102$ the product
 and Snaith splittings give
 \[
- F(V)\simeq\Sigma^\infty\Omega^\infty F(V)
- \simeq\Sigma^\infty(QB/B)\simeq\D B\simeq\D V .
+ K(V)\simeq\Sigma^\infty\Omega^\infty K(V)
+ \simeq\Sigma^\infty(\mathcal Q B/B)\simeq\D B\simeq\D V .
 \]
 The mixed smash product starts in degree at least $139$ and the
 cubic summand in degree at least $141$. The outer equivalences
@@ -350,7 +395,7 @@ maps inducing zero on homology.
 Multiplication splits $H\to H\sm H$, so $H\sm I\to H$ is null.
 After smashing the pullback with $H$, a fixed nullhomotopy of this
 map gives a natural splitting
-$H\sm\mathcal R(V)\simeq H\sm(F(V)\vee(I\sm V))$.
+$H\sm\mathcal E(V)\simeq H\sm(K(V)\vee(I\sm V))$.
 This proves the claim.
 
 Choose a lift $\alpha_4$ of $\alpha$ to $I^4\sm W$ and let $\alpha_3$
@@ -358,22 +403,28 @@ be its projection to $I^3\sm W$. The pair
 $(\Sigma^\infty\operatorname{adj}(\alpha_3),\alpha_4)$ maps $P$ to
 the first term of
 \[
- \mathcal R(I^3\sm W)\longrightarrow \mathcal R(I^2\sm W)
- \longrightarrow\mathcal R(I\sm W)\longrightarrow\mathcal R(W).
+ \mathcal E(I^3\sm W)\longrightarrow \mathcal E(I^2\sm W)
+ \longrightarrow\mathcal E(I\sm W)\longrightarrow\mathcal E(W).
 \]
-The composite into $\Sigma^\infty QW$ is $\Sigma^\infty(Eg)$.
+The composite into $\Sigma^\infty\mathcal Q W$ is $\Sigma^\infty(Eg)$.
 Each arrow induces zero on homology through degree $102$, even
 after smashing with $I^j$ for $j\ge0$. Since $\dim P=102$ and
 homology detects maps $P\to H\sm V$, each arrow gives a lift
-by one stage in the Adams tower.
+by one stage in the Adams tower. Hence $\Sigma^\infty(Eg)$ has
+filtration at least three.
 \end{proof}
 
+We now use a standard truncation of the Adams resolution. Passing to the
+third stage of the $H$-nilpotent completion kills classes of Adams filtration
+at least three while retaining enough information to detect the
+differential $d_2$.
 Let $T=\cof(I^3\to S)$ and $\pt_*V=\pi_*(T\sm V)$. The kernel of
 $\pi_*V\to\pt_*V$ is $F^3$. Multiplication by two vanishes on each
 of the three successive $H$-module quotients of $T$, so $8\id_T=0$.
-Dualize $w$ and retract $T\sm(S/8)$ onto its bottom copy of $T$.
-The resulting class $\bar w\in\pt_{102}W^2$ satisfies
-$\bar w_{12}=1$ under $T\to H$ and $p_W\bar w=0$ by
+As in Lemma~\ref{gap}, regard $w$ as a class in
+$\pi_{102}((S/8)\sm W^2)$. Since $8\id_T=0$, $T\sm(S/8)\simeq T\vee\Sigma T$;
+projecting onto $T$ gives $\bar w\in\pt_{102}W^2$. This class satisfies
+$\bar w_{12}=1$ under $T\to H$ and $i_W\bar w=0$ by
 Lemmas~\ref{coefficient} and~\ref{good}.
 
 Smash the sign cofibration $(C_2)_+\to S^0\to S^\sigma$ with $W^2$
@@ -381,7 +432,7 @@ and take homotopy orbits. Since $(\Sigma W)^2=S^{1+\sigma}\sm W^2$,
 we obtain the exact sequence
 \[
  \pt_{104}\D(\Sigma W)\xrightarrow{\tr}\pt_{102}W^2
-               \xrightarrow{p_W}\pt_{102}\D W .
+               \xrightarrow{i_W}\pt_{102}\D W .
 \]
 Thus $\bar w$ comes from the transfer.
 
@@ -392,49 +443,48 @@ $\rho\colon D\to S/2$ to the Moore factor gives
 \[
   v\in\pt_{104}\D U,\qquad U=\Sigma^{48}((S/2)\sm C^2).
 \]
-The mod-two image of $v$ survives to $E_3^{0,104}(\D U)$.
-In the Adams exact couple its boundary in $\pi_{103}(I\sm\D U)$
-lifts to the third stage, so the first two Adams obstructions vanish.
+Since $v$ is defined modulo $F^3$, the boundary of its mod-two image
+in $\pi_{103}(I\sm\D U)$ lifts to $I^3\sm\D U$; hence $d_2$ vanishes on
+this image.
 
-Write $u,\ell,r,t$ for the classes of $U$ on the lower Moore cell,
-in degrees $48,52,52,56$, and use primes on the upper cell.
-In degree $104$ the transfer sends $ut$ to $u\otimes t+t\otimes u$.
-No other basis element contributes $t\otimes u$. Since $\rho$ preserves
-the bottom cell, the $ut$ coefficient of $v$ is $\bar w_{12}=1$.
+The transfer sends $ee'$ to $e\otimes e'+e'\otimes e$, and only $e_{00}e_{11}$
+contributes $e_{11}\otimes e_{00}$. Since $\rho$ preserves the bottom cell, the
+$e_{00}e_{11}$-coefficient of $v$ is $\bar w_{12}=1$.
 
 The calculation of the filtration-zero line \cite[\S3]{Calc} gives
 \[
  E_2^{0,104}(\D U)=\F\{\xi,\zeta\},\qquad
- \xi=ut+\ell r,\qquad \zeta=\ell^2+r^2 .
+ \xi=e_{00}e_{11}+e_{10}e_{01},\qquad \zeta=e_{10}^2+e_{01}^2 .
 \]
-Thus either $\xi$ or $\xi+\zeta$ must survive to $E_3$.
+Hence the mod-two image of $v$ is $\xi$ or $\xi+\zeta$.
 
 
 \begin{prop}\label{diff}
-For $a=Q^{49}u$ in stem $97$ we have $d_2(\xi)=a h_2^2\ne0$.
+We have $d_2(\xi)=h_2^2Q^{49}e_{00}\ne0$.
 \end{prop}
 \begin{proof}
-Let $V=\Sigma^{48}C^2\subset U$ and $i\colon S\to C$ be the
+Let $U_0=\Sigma^{48}C^2\subset U$ and $i\colon S\to C$ be the
 bottom inclusion. Writing $1$ for $i$ and juxtaposition for the
-smash product, define $F,G\colon\Sigma^{96}C^2\to V^2\to\D V$ by
+smash product, define $\psi_1,\psi_2\colon\Sigma^{96}C^2\to U_0^2\to\D U_0$ by
 \[
-              F(z,w)=(zw,11),\qquad G(z,w)=(z1,1w).
+              \psi_1(z,w)=(zw,11),\qquad \psi_2(z,w)=(z1,1w).
 \]
-On the first axis $F$ and $G$ agree. On the second they differ by
-interchange of the two factors of $V^2$. The constant homotopy on
+On the first axis $1_C\sm i\colon C\to C^2$ the maps agree; on the
+second, $i\sm 1_C$, they differ by
+interchange of the two factors of $U_0^2$. The constant homotopy on
 the first axis and the interchange homotopy on the second extend
-$F-G$ over the cofiber of $(1_C\sm i,i\sm 1_C)\colon C\vee C\to C^2$,
+$\psi_1-\psi_2$ over the cofiber of $(1_C\sm i,i\sm 1_C)\colon C\vee C\to C^2$,
 giving a map
 \[
  \Sigma^{96}\cof(C\vee C\to C^2)
-      \simeq S^{97}\cup_{\nu^2}e^{104}\longrightarrow\D V\longrightarrow\D U .
+      \simeq S^{97}\cup_{\nu^2}e^{104}\longrightarrow\D U_0\longrightarrow\D U .
 \]
 To see the equivalence, collapse the first axis. The remaining map is
 $C\to S^4\to\Sigma^4 C$, the pinch followed by the bottom inclusion.
 The cofiber sequence of this composite has connecting map
 $S^8\xrightarrow{\nu}S^5\xrightarrow{\nu}S^2$ up to sign.
 
-The formulas for $F$ and $G$ show that the top cell maps to $\xi$.
+The formulas for $\psi_1$ and $\psi_2$ show that the top cell maps to $\xi$.
 On bottom cells, $C\vee C\to C^2$ restricts to the fold
 $S\vee S\to S$. After suspension, its cofiber $S^{97}$ maps to
 $\D S^{48}$ by the difference of the two homotopies.
@@ -442,65 +492,66 @@ The interchange path runs once around $\RP^1\subset BC_2$.
 Since the block swap lies in $SO(96)$, a rotation closes the path
 over the vertex. After collapsing the fiber over that vertex,
 the map has odd degree on the Thom cell over the one-cell.
-It therefore represents $Q^{49}u$ in homology.
+It therefore represents $Q^{49}e_{00}$ in homology.
 
 Since $\nu^2$ has Adams filtration two, the cohomology of the
-two-cell spectrum splits over $\A$. On the bottom sphere $h_2^2$
-detects $\nu^2$ \cite[Ch.~2]{Rav}. The attachment kills $\nu^2$,
+two-cell spectrum splits over $\A$. On the bottom sphere, $h_2^2$
+detects $\nu^2$ \cite[Table~A3.3, stem~6]{Rav}. The attachment kills $\nu^2$,
 so a differential must hit the bottom-cell class $h_2^2$.
 The only possibility is $d_2$ from the top cell.
-Naturality gives $d_2(\xi)=a h_2^2$. The target is nonzero in
+Naturality gives $d_2(\xi)=h_2^2Q^{49}e_{00}$. The target is nonzero in
 $E_2^{2,105}(\D U)$ by \cite[\S\S4--5]{Calc}.
 \end{proof}
 
 \begin{proof}[Proof of the theorem]
-The smash square of $\Sigma^{48}\delta$ followed by $V^2\to\D U$
-realizes $\zeta$, so $d_2(\zeta)=0$. Proposition~\ref{diff} excludes
-both possible images of $v$. Thus $8x\ne0$, and $x$ has order sixteen.
+By \S\ref{classsec}, $\ord(\id_X)=4$ and $16\pi_{102}X=0$. The smash
+square of $\Sigma^{48}\delta$ followed by $U_0^2\to\D U$ realizes $\zeta$, so
+$d_2(\zeta)=0$ and $d_2(\xi+\zeta)=d_2(\xi)\ne0$ by Proposition~\ref{diff}.
+Hence $8x\ne0$, and $x$ has order sixteen.
 \end{proof}
 
 \begin{figure}[!hb]
 \centering
-\input{square-chart}
+\input{square-chart}%
 \caption{The Adams $E_2$-page of $\D U$ with selected $h_i$ products.
-Proposition~\ref{diff} gives the arrow to $ah_2^2$, the leftmost
+Proposition~\ref{diff} gives the arrow to $h_2^2Q^{49}e_{00}$, the leftmost
 of the six dots at $(103,2)$ \cite[\S6]{Calc}.}\label{fig:square}
 \end{figure}
 
 \clearpage
 \section{Cohen's program}\label{program}
 
-Cohen studied how the order of the inclusion $J_nY\to JY$ varies
-with $n$ for $Y=\Sigma Z$. He expected the
+For a connected space $Z$, Cohen studied how the order of the inclusion
+$J_n(\Sigma Z)\to J(\Sigma Z)$ varies with $n$. He expected the
 configuration space filtration of $\Omega^2\Sigma^2 Z$ to yield
 additional relations that would imply the strong form of Barratt's
 conjecture \cite{Wu,Selick}.
 
 \subsection*{The fourth James stage}
-In $JY\simeq\Omega\Sigma Y$, an iterated commutator
-with a repeated variable factors through the reduced diagonal of $Y$
+In $J(\Sigma Z)\simeq\Omega\Sigma^2 Z$, an iterated commutator
+with a repeated variable factors through the reduced diagonal of $\Sigma Z$
 and is therefore null. Cohen imposed these relations in his groups
 $K_n$ \cite{Cohen}. The word $x_1\cdots x_n$ represents the inclusion
-$J_nY\to JY$. Deleting a variable corresponds to restriction to
-$J_{n-1}Y$ \cite[\S2]{GW}.
+$J_n(\Sigma Z)\to J(\Sigma Z)$. Deleting a variable corresponds to restriction to
+$J_{n-1}(\Sigma Z)$ \cite[\S2]{GW}.
 
-For $Z=P^{19}(4)\sm\HP^2$ we have $\Sigma^2 Z=X$, and the inclusion
-$Y\to JY$ has order four. Let $Q_4\colon J_4Y\to Y^4$ be the quotient
-map and let $L_Y=[[[1,2],3],4]$ and $M_Y=[[1,2],[3,4]]$ denote
-the Samelson products of four copies of $Y\to JY$.
+For $Z=P^{19}(4)\sm\HP^2$, the inclusion $\Sigma Z\to J(\Sigma Z)$
+has order four by \S\ref{classsec}. Let $q_4\colon J_4(\Sigma Z)\to(\Sigma Z)^4$
+be the quotient map and let $L_{\Sigma Z}=[[[1,2],3],4]$ and
+$M_{\Sigma Z}=[[1,2],[3,4]]$ denote the Samelson products of four
+copies of this inclusion.
 By Grbi\'c and Wu \cite[Theorem~1.3]{GW}, the eighth power map
-$\Power_8$ on $JY$ is null on $J_3Y$, and
+$\Power_8$ on $J(\Sigma Z)$ is null on $J_3(\Sigma Z)$, and
 \begin{equation}\label{fourth}
- \Power_8|_{J_4Y}\simeq\theta_4 Q_4,\qquad
- \theta_4=2\sum_{\tau\in\mathfrak S_3} L_Y(1\sm\tau)
-          =2M_Y\,\pairs .
+ \Power_8|_{J_4(\Sigma Z)}\simeq\theta_4 q_4,\qquad
+ \theta_4=2\sum_{\tau(1)=1} L_{\Sigma Z}[\tau]
+          =2M_{\Sigma Z}\,\pairs .
 \end{equation}
-Here $\perm{ijkl}$ permutes the factors of $Y^4$ into the indicated
-order and $\pairs=\perm{1234}+\perm{1324}+\perm{1423}$. For the last
+Here $\pairs=\perm{1234}+\perm{1324}+\perm{1423}$. For the last
 equality, group the six terms by their second input. Multilinearity
-gives $4L_Y=4M_Y=0$, so twice the sum in each pair equals twice the
-difference. The Jacobi identity $L_Y-L_Y(34)=M_Y$ gives the three
-terms of $M_Y\pairs$.
+gives $4L_{\Sigma Z}=4M_{\Sigma Z}=0$, so twice the sum in each pair equals twice the
+difference. The Jacobi identity $L_{\Sigma Z}-L_{\Sigma Z}\perm{1243}=M_{\Sigma Z}$ gives the three
+terms of $M_{\Sigma Z}\pairs$.
 \[
 \begin{tikzpicture}[x=1cm,y=1cm,line cap=round,
  every node/.style={inner sep=0pt}]
@@ -542,41 +593,42 @@ the obstruction vanishes first at weight $p^2$ and then at higher
 powers of $p$. For $p=2$ this leads to the fourth filtration quotient.
 
 Let $\CF_n$ consist of configurations of at most $n$ points, with
-basepoint labels deleted. Write $p_4\colon\CF_4\to\lay_4(Z)=\CF_4/\CF_3$
+basepoint labels deleted. Write $q_4'\colon\CF_4\to\lay_4(Z)=\CF_4/\CF_3$
 for the quotient map. In Milgram's model the evaluation
-$\Sigma\Omega JY\to JY$ restricts to
-$\ev_4\colon\Sigma\CF_4\to J_4Y$ and induces $e_4$ on the quotients
+$\Sigma\Omega J(\Sigma Z)\to J(\Sigma Z)$ restricts to
+$\ev_4\colon\Sigma\CF_4\to J_4(\Sigma Z)$ and induces $e_4$ on the quotients
 \cite[Lemma~1.3 and \S4.1]{HW}. The problem is to extend $\theta_4$
 over the cofiber of $e_4$.
 \[
 \begin{tikzcd}[row sep=1.72em,column sep=3.9em]
  \Sigma\lay_4(Z)\ar[r,"e_4",plane]&
- Y^4\ar[r]\ar[d,"\theta_4"']&
+ (\Sigma Z)^4\ar[r]\ar[d,"\theta_4"']&
  \cof(e_4)\ar[dl,dashed,"\beta"',links]\\
- & JY &
+ & J(\Sigma Z) &
 \end{tikzcd}
 \]
 The extension exists if and only if $\theta_4e_4\simeq *$.
 It would imply that the eighth power on $\Omega^2 X$ is null on
 $\CF_4$. Indeed, pointwise multiplication of loops is homotopic to
 concatenation, so the adjoint of the restricted power map is
-$\Power_8\ev_4\simeq\theta_4e_4\Sigma p_4$.
+$\Power_8\ev_4\simeq\theta_4e_4\Sigma q_4'$.
 
 By the shuffle relation \cite[Corollary~4.3]{HW},
 \[
   (\perm{1234}+\perm{2134}+\perm{3124}+\perm{4123})\,e_4\simeq * .
 \]
-After composition with $M_Y$, the first two terms cancel by
+After composition with $M_{\Sigma Z}$, the first two terms cancel by
 antisymmetry. Reversing the first bracket in each of the last two
-terms gives $M_Y(\perm{1324}+\perm{1423})e_4\simeq *$. Thus the
+terms gives $M_{\Sigma Z}(\perm{1324}+\perm{1423})e_4\simeq *$. Thus the
 obstruction reduces to
 \begin{equation}\label{ob}
-     \Obs_4=\theta_4e_4=2M_Ye_4\colon
-        \Sigma\lay_4(Z)\longrightarrow JY .
+     \Obs_4=\theta_4e_4=2M_{\Sigma Z}e_4\colon
+        \Sigma\lay_4(Z)\longrightarrow J(\Sigma Z) .
 \end{equation}
 
 \clearpage
 \subsection*{Detection of the obstruction}
+\enlargethispage{\baselineskip}
 For a smash product with a Moore space, Cohen expected a secondary
 operation to give the required nullhomotopy. He suggested that
 higher Bocksteins might detect this operation in homology.
@@ -588,44 +640,46 @@ The nonzero class $8x$ determines the value of $\Obs_4$ on a sphere.
 
 \begin{prop}\label{cohenprop}
 The map $\theta_4$ does not extend over $\cof(e_4)$.
-The obstruction $\Obs_4$ has order two and $M_Ye_4$ has order four.
+The obstruction $\Obs_4$ has order two and $M_{\Sigma Z}e_4$ has order four.
 The inclusion $\CF_4\to\Omega^2 X$ has order sixteen.
 \end{prop}
 \begin{proof}
 The bottom cell of $Z$ has dimension $22$, so every cell outside
 $\CF_4$ has dimension at least $5\cdot22=110$. The double adjoint
 of $x$ therefore factors through a map $s\colon S^{100}\to\CF_4$.
-Set $\gamma=p_4s$. The middle square commutes by the definition
+Set $\gamma=q_4's$. The middle square commutes by the definition
 of $e_4$, and the right square commutes by \eqref{fourth}.
 \[
 \begin{tikzcd}[row sep=2.25em,column sep=3.1em]
  S^{101}\ar[r,"\Sigma s"]\ar[d,equal]&
- \Sigma\CF_4\ar[r,"\ev_4"]\ar[d,"\Sigma p_4"']&
- J_4Y\ar[r,"\Power_8",diff]\ar[d,"Q_4"']&
- JY\ar[d,equal]\\
+ \Sigma\CF_4\ar[r,"\ev_4"]\ar[d,"{\Sigma q_4'}"']&
+ J_4(\Sigma Z)\ar[r,"\Power_8",diff]\ar[d,"q_4"']&
+ J(\Sigma Z)\ar[d,equal]\\
  S^{101}\ar[r,"\Sigma\gamma"']&
  \Sigma\lay_4(Z)\ar[r,"e_4"',plane]&
- Y^4\ar[r,"\theta_4"']&JY
+ (\Sigma Z)^4\ar[r,"\theta_4"']&J(\Sigma Z)
 \end{tikzcd}
 \]
-The composite $\ev_4\Sigma s$ represents $\widetilde x$ in $JY$.
+The composite $\ev_4\Sigma s$ represents $\widetilde x$ in $J(\Sigma Z)$.
 Comparing the rows and using \S\ref{diffsec}, we obtain
 \begin{equation}\label{detected}
         \Obs_4\circ\Sigma\gamma=8\widetilde x\ne0
-                 \quad\text{in }\pi_{101}JY .
+                 \quad\text{in }\pi_{101}J(\Sigma Z) .
 \end{equation}
-Hence $\theta_4$ does not extend. Since $4M_Y=0$, \eqref{ob} gives
-the stated orders of $\Obs_4$ and $M_Ye_4$.
+Hence $\theta_4$ does not extend. Since $4M_{\Sigma Z}=0$, \eqref{ob} gives
+the stated orders of $\Obs_4$ and $M_{\Sigma Z}e_4$.
 
-As $\gamma=p_4s$, equation \eqref{detected} also gives
-$\Obs_4\Sigma p_4\not\simeq *$. By adjunction the eighth power
+As $\gamma=q_4's$, equation \eqref{detected} also gives
+$\Obs_4\Sigma q_4'\not\simeq *$. By adjunction the eighth power
 on $\Omega^2 X$ is therefore nontrivial on $\CF_4$. It is null on
-$\CF_3$ by the corresponding statement for $J_3Y$. The sixteenth
-power is null on $J_4Y$ by \S\ref{classsec}, hence on $\CF_4$.
+$\CF_3$ by the corresponding statement for $J_3(\Sigma Z)$. The sixteenth
+power is null on $J_4(\Sigma Z)$ by \S\ref{classsec}, hence on $\CF_4$.
 \end{proof}
 
+\begingroup
+\linespread{1}\selectfont
 \begin{thebibliography}{CMN}
-\setlength{\itemsep}{1.75pt}\setlength{\parskip}{0pt}\raggedright
+\setlength{\itemsep}{.75pt}\setlength{\parskip}{0pt}\raggedright
 \bibitem[AWW]{AWW}
 A.~Asok, K.~Wickelgren and B.~Williams,
 \href{https://doi.org/10.2140/gt.2017.21.2093}{The simplicial suspension sequence in $\mathbb A^1$-homotopy},
@@ -642,8 +696,9 @@ M.~G.~Barratt,
 \emph{Quart. J. Math. Oxford Ser.} (2) \textbf{11} (1960), 124--136.
 
 \bibitem[C]{Calc}
-\emph{Calculations for a counterexample to Barratt's conjecture}.
-Companion to this paper.
+V.~Ionin, A.~Kuzminskiy, R.~Mikhailov and A.~Semidetnov,
+\emph{Calculations for a counterexample to Barratt's conjecture},
+companion note, 2026.
 
 \bibitem[Co]{Cohen}
 F.~R.~Cohen,
@@ -662,10 +717,19 @@ F.~R.~Cohen, J.~P.~May and L.~R.~Taylor,
 \href{https://doi.org/10.1017/S0305004100055298}{Splitting of certain spaces $CX$},
 \emph{Math. Proc. Cambridge Philos. Soc.} \textbf{84} (1978), 465--496.
 
+\bibitem[CMW]{CMW}
+F.~R.~Cohen, R.~Mikhailov and J.~Wu,
+\href{https://doi.org/10.1007/s00209-017-2018-5}{A combinatorial approach to the exponents of Moore spaces},
+\emph{Math. Z.} \textbf{290} (2018), 289--305.
+
+\bibitem[GH]{GitHub}
+\emph{A counterexample to Barratt's conjecture in Lean~4}.
+GitHub repository, \url{https://github.com/madoka-wizard/barratt-conjecture}.
+
 \bibitem[GW]{GW}
 J.~Grbi\'c and J.~Wu,
 \href{https://doi.org/10.2140/agt.2006.6.2229}{Applications of combinatorial groups to Hopf invariant and the exponent problem},
-\emph{Algebr. Geom. Topol.} \textbf{6} (2006), 2229--2256.
+\emph{Algebr. Geom. Topol.} \textbf{6} (2006), 2229--2255.
 
 \bibitem[HW]{HW}
 R.~Huang and J.~Wu,
@@ -677,7 +741,7 @@ I.~M.~James, \href{https://doi.org/10.2307/2007107}{Reduced product spaces},
 \emph{Ann. of Math.} (2) \textbf{62} (1955), 170--197.
 
 \bibitem[N]{Neis}
-J.~A.~Neisendorfer, \href{https://people.math.rochester.edu/faculty/jnei/mooreexp.pdf}{Odd primary exponents of Moore spaces}, preprint, \S\S1, 5.
+J.~A.~Neisendorfer, \href{https://people.math.rochester.edu/faculty/jnei/mooreexp.pdf}{Odd primary exponents of Moore spaces}, preprint (2017).
 
 \bibitem[R]{Rav}
 D.~C.~Ravenel,
@@ -692,10 +756,27 @@ P.~Selick, \href{https://www1.fields.utoronto.ca/talks/work-Fred-Cohen-Part-I-fi
 Fields Institute, 29 July 2025. Slides of 11 July, \S2, pp.~0-4 to 0-6, and \S3, p.~0-11.
 
 \bibitem[W]{Wu}
-J.~Wu, \algtop{004299}{Fred Cohen} and
-\algtop{004301}{Fred Cohen and the Barratt Conjecture},
-\textsc{Algtop-L}, 27 and 28 January 2022.
+J.~Wu, ``\algtop{004299}{Fred Cohen}'' (27~January 2022) and
+``\algtop{004301}{Fred Cohen and the Barratt Conjecture}'' (28~January 2022),
+\textsc{Algtop-L}.
 
 \end{thebibliography}
+\endgroup
+
+\vspace{8pt}
+\noindent\begin{minipage}{\linewidth}
+\linespread{1}\footnotesize\raggedright
+\newcommand{\authormail}[1]{\href{mailto:#1}{\nolinkurl{#1}}}
+\textsc{Vasily Ionin} (\authormail{ionin.code@gmail.com})\\
+Saint Petersburg Department of Steklov Mathematical Institute, 27 Fontanka, St. Petersburg, 191023, Russia
+
+\medskip
+\textsc{Artem Kuzminskiy} (\authormail{artem.kuzminskiy@yandex.ru}) and \textsc{Roman Mikhailov}\\
+Saint Petersburg State University, 7--9 Universitetskaya Embankment, St. Petersburg, 199034, Russia
+
+\medskip
+\textsc{Artem Semidetnov} (\authormail{artemsemidetnov@gmail.com}, \authormail{Artem.Semidetnov@etu.unige.ch})\\
+Universit\'e de Gen\`eve, Section de Math\'ematiques, Route de Drize 7, Villa Battelle, 1227 Carouge, Switzerland
+\end{minipage}
 
 \end{document}

@@ -1,7 +1,7 @@
 % !TEX program = xelatex
 \documentclass[11pt,a4paper,reqno]{amsart}
 \usepackage[width=158mm,top=24mm,bottom=23mm,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{lmodern,amssymb,mathtools,microtype,booktabs,tikz-cd}
+\usepackage{lmodern,amssymb,mathtools,microtype,array,booktabs,tikz-cd}
 \usetikzlibrary{arrows.meta}
 \definecolor{diff}{HTML}{B22227}
 \definecolor{links}{HTML}{193F67}
@@ -35,6 +35,22 @@
 \setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
 \raggedbottom
 
+% Both tables use four fifths of the text width.
+\newenvironment{calctable}[1]{%
+  \setlength{\arraycolsep}{0pt}%
+  \renewcommand{\arraystretch}{1.18}%
+  \setlength{\heavyrulewidth}{.065em}%
+  \setlength{\lightrulewidth}{.035em}%
+  \setlength{\cmidrulewidth}{.03em}%
+  \setlength{\abovedisplayskip}{8pt}%
+  \setlength{\abovedisplayshortskip}{8pt}%
+  \setlength{\belowdisplayskip}{8pt}%
+  \setlength{\belowdisplayshortskip}{8pt}%
+  \[\begin{array}{#1}\toprule
+}{%
+  \bottomrule\end{array}\]\ignorespacesafterend
+}
+
 \title[Calculations for a counterexample]{Calculations for a counterexample\\ to Barratt's conjecture}
 \begin{document}
 \maketitle
@@ -42,15 +58,17 @@ We give the calculations for Lemmas~1 and~2 and Proposition~4
 of \cite{Paper}. Both figures are in \cite{Paper}.
 
 \section{The coefficient in the James splitting}\label{app:words}
-Let $A=\Sigma^{19}\HP^2$, $Y=\cof(4\colon A\to A)$ and
-$P=S^{101}\cup_8 e^{102}$. Write $q\colon Y\to\Sigma A$ for the pinch.
+Let $Z=P^{19}(4)\sm\HP^2$, where $P^{19}(4)=S^{18}\cup_4 e^{19}$.
+Put $A=\Sigma^{19}\HP^2$ and $P=S^{101}\cup_8 e^{102}$.
+Then $\Sigma Z=\cof(4\colon A\to A)$.
+Write $q\colon\Sigma Z\to\Sigma A$ for the pinch.
 Let $S$ denote the sphere spectrum, $D=S/4$ and $C=S\cup_\nu e^4$,
 where $\nu$ is the stable Hopf map. Then
-$Y\simeq_{\rm st}\Sigma^{23}(D\sm C)$. Powers denote smash powers.
-For $f\colon P\to JY$, define
+$\Sigma Z\simeq_{\rm st}\Sigma^{23}(D\sm C)$. Powers denote smash powers.
+For $f\colon P\to J(\Sigma Z)$, define
 \[
   w=r_2 J(1\sm q)H_2 f\colon P\longrightarrow W^2,\qquad
-  W=Y\sm\Sigma A\simeq_{\rm st}\Sigma^{47}(D\sm C^2).
+  W=\Sigma Z\sm\Sigma A\simeq_{\rm st}\Sigma^{47}(D\sm C^2).
 \]
 Here $H_2$ lists pairs in lexicographic order and $r_n$ is the
 $n$th stable James projection. Write $e_{101},e_{102}$ for the
@@ -59,7 +77,7 @@ In $w_*e_{102}$ modulo two, let $w_{12}$ be the coefficient of the
 tensor with upper cells in the first two $C$-factors and bottom
 cells elsewhere.
 
-Over $\Z/4$, $H_*(JY)$ is the tensor algebra on primitive generators
+Over $\Z/4$, $H_*(J(\Sigma Z))$ is the tensor algebra on primitive generators
 $\word a,\word b,\word c,\word d$ of degrees $23,24,27,28$.
 The integral cellular boundaries are $\partial\word b=4\word a$
 and $\partial\word d=4\word c$. Let $k$ be the coefficient of
@@ -220,9 +238,9 @@ Let $y$ be dual to $a$. Then $y,\SQ^1y,\SQ^2y$ are dual to
 $a,q_{50},b$. The operation $\SQ^4$ kills all three, since the
 possible coefficients are $\binom{49}{4},\binom{50}{4},\binom{48}{2}$
 and $\binom{49}{2}$, all even. In the normalized bar complex
-$\overline{\A}^{\otimes *}\otimes H^*(\D U)$ consider
+$\overline{\A}^{\otimes *}\otimes H^*(\D U)$ consider the element
 \[
- Z=\bigl([\SQ^4\mid\SQ^4]+[\SQ^3\mid\SQ^4\SQ^1]
+ \bigl([\SQ^4\mid\SQ^4]+[\SQ^3\mid\SQ^4\SQ^1]
                  +[\SQ^2\mid\SQ^4\SQ^2]\bigr)y .
 \]
 The second factor in each bar term annihilates $y$. The products
@@ -231,7 +249,7 @@ of the two factors sum to zero by the Adem relations
  \SQ^4\SQ^4=\SQ^7\SQ^1+\SQ^6\SQ^2,\qquad
  \SQ^3\SQ^4=\SQ^7,\qquad \SQ^2\SQ^4\SQ^2=\SQ^6\SQ^2 .
 \]
-Thus $Z$ is a cycle. Since $h_2$ is dual to $\SQ^4$ in the
+Thus this element is a cycle. Since $h_2$ is dual to $\SQ^4$ in the
 indecomposables, only the first term pairs with $a h_2^2$.
 The pairing is one, proving $a h_2^2\ne0$.
 
@@ -268,13 +286,12 @@ $\partial\lambda_5=\lambda_3\lambda_1$ and
  \lambda_0\lambda_6=\lambda_5\lambda_1+\lambda_4\lambda_2+\lambda_3^2,
  \quad \lambda_1\lambda_5=\lambda_3^2,\quad \lambda_1\lambda_3=0.
 \]
-Their boundaries have coordinates
-\[
-\begin{array}{c|cccc}
- &a\lambda_7&q_{50}\lambda_6&b\lambda_5&q'_{52}\lambda_3\\ \hline
- \rule{0pt}{2.6ex}\text{coordinates}&(0,0,0)&(1,1,0)&(1,0,1)&(0,0,0).
-\end{array}
-\]
+Their boundaries have the following coordinates.
+\begin{calctable}{w{l}{.16\linewidth}*{4}{w{c}{.16\linewidth}}}
+  \quad\text{Source}      & a\lambda_7 & q_{50}\lambda_6 & b\lambda_5 & q'_{52}\lambda_3 \\
+  \midrule
+  \quad\text{Coordinates} & (0,0,0)    & (1,1,0)         & (1,0,1)    & (0,0,0)          \\
+\end{calctable}
 Thus $\varphi$ vanishes on every boundary and
 $\varphi(a\lambda_3^2)=1$.
 
@@ -283,15 +300,18 @@ $\varphi(a\lambda_3^2)=1$.
 At $t=105$ filter the complex of \S\ref{app:lambda} by $j=|z|-96$.
 The differential $\partial_r$ lowers $j$ by $r$ and raises $s$ by
 one. The first page has one copy of the sphere $\Ext$ per cell.
-The sphere classes in rows $1,2,3$ are
-\[
-\begin{array}{c|ccccccccc}
- s\backslash j&0&1&2&3&4&5&6&7&8\\ \hline
- 1&&h_3&&&&h_2&&h_1&h_0\\
- 2&h_0h_3&h_2^2&&&h_0h_2&h_1^2&&h_0^2&\\
- 3&&&&h_1^3&&&h_0^3&&
-\end{array}
-\]
+The sphere classes in rows $1,2,3$ are as follows.
+\begin{calctable}{w{c}{.17\linewidth}*{9}{w{c}{.07\linewidth}}}
+  & \multicolumn{9}{c}{j=|z|-96} \\
+  \cmidrule{1-10}
+  \text{Filtration }s & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+  \midrule
+  1 &        & h_3   &   &       &        & h_2   &       & h_1   & h_0 \\
+  \addlinespace[.15em]
+  2 & h_0h_3 & h_2^2 &   &       & h_0h_2 & h_1^2 &       & h_0^2 &     \\
+  \addlinespace[.15em]
+  3 &        &       &   & h_1^3 &        &       & h_0^3 &       &     \\
+\end{calctable}
 Each entry has multiplicity $\dim H_{96+j}\D U$, which is six
 for $h_1^2$ in column $5$.
 
@@ -327,10 +347,10 @@ formula and $\lambda_1\lambda_3=0$. No higher differential can
 start in column $1$. Thus $\dim E_2^{2,105}(\D U)=2+6-1-1=6$.
 
 \section{Reproducing the charts}\label{app:charts}
-Let $Z,B$ denote cycles and boundaries in \S\ref{app:lambda}.
-The number of dots in each bidegree is $\dim Z-\dim B$.
+Let $\mathcal Z,\mathcal B$ denote the spaces of cycles and boundaries in \S\ref{app:lambda}.
+The number of dots in each bidegree is $\dim\mathcal Z-\dim\mathcal B$.
 Multiplication by $h_i$ has rank
-$\dim(B'+Z\lambda_{2^i-1})-\dim B'$, where $B'$ denotes the
+$\dim(\mathcal B'+\mathcal Z\lambda_{2^i-1})-\dim\mathcal B'$, where $\mathcal B'$ denotes the
 boundaries in the target.
 
 In the source directory run \texttt{python charts.py} followed by

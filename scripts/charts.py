@@ -397,9 +397,7 @@ def draw(name, dims, edges, extra):
           r"preaction={draw=white,line width=2.3pt,-},shorten <=2.5pt,shorten >=2.4pt] "
           +pos[8,0,0]+"--"+pos[7,2,0]+";")
         w(r"\node[text=diff,fill=white] at (7.5,1.08) {$d_2$};")
-        w(r"\node[above left=2.3pt,fill=white] at "+pos[7,2,0]+r" {$ah_2^2$};")
-        w(r"\node[above=2pt,fill=white] at (4,1) {$ah_2$};")
-        w(r"\node[above left=1pt,fill=white] at (1,0) {$a$};")
+        w(r"\node[above left=1pt,fill=white] at (1,0) {$Q^{49}e_{00}$};")
         w(r"\node[left=4pt,fill=white] at "+pos[8,0,0]+r" {$\xi$};")
         w(r"\node[right=4pt,fill=white] at "+pos[8,0,1]+r" {$\zeta$};")
     w(r"\end{tikzpicture}")
