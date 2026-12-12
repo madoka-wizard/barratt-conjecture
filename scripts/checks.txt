@@ -1,0 +1,33 @@
+baer_rank.csv 1edd0d1e00c2bca71abc1048c6c5947cb8ad032b2668dd6dbb9bd2ec16ba2d66
+baer_compositions.csv bcb219c8760a1965b3c1b7b43c1a4d1ec546291a9226322a72cdbd2ec988ba81
+S: low rows agree in 64 bidegrees. h4^3 is nonzero. Gap checked.
+sphere: 53 classes, 39 product lines.
+H104(D2 U) has rank 6. Ext(0,104) = <ut+lr, l^2+r^2>.
+Checked the three coefficients on all 29 incoming monomials.
+Ext(2,105) has rank 6. The target (Q^49 u) h2^2 is nonzero.
+Dual bar-cycle check passed.
+square: 57 classes, 20 product lines.
+The Adams d2 is proved geometrically in the text.
+Moore dimension k, homotopy degree N, low E2 ranks for the skeleton,
+and rank of (Q^(m+1) u) h2^2 in the reduced extended square.
+ 2   26   (0, 1, 5, 5)   1
+ 3   30   (0, 1, 5, 7)   0
+ 4   34   (0, 1, 5, 4)   0
+ 5   38   (0, 0, 2, 7)   1
+ 6   42   (0, 0, 2, 3)   1
+ 7   46   (0, 0, 0, 4)   0
+ 8   50   (0, 0, 0, 1)   0
+ 9   54   (0, 1, 3, 4)   1
+10   58   (0, 1, 3, 3)   1
+11   62   (0, 1, 5, 8)   0
+12   66   (0, 1, 5, 5)   0
+13   70   (0, 0, 4, 9)   1
+14   74   (0, 0, 0, 3)   1
+15   78   (0, 0, 4, 10)   0
+16   82   (0, 0, 0, 4)   0
+17   86   (0, 0, 0, 4)   1
+18   90   (0, 0, 0, 2)   1
+19   94   (0, 0, 0, 2)   0
+20   98   (0, 0, 0, 1)   0
+21  102   (0, 0, 0, 0)   1
+First k passing these tests in 2..21: 21.

@@ -1,0 +1,384 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[width=158mm,top=24mm,bottom=23mm,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs,tikz-cd}
+\usetikzlibrary{arrows.meta}
+\definecolor{diff}{HTML}{B22227}
+\definecolor{links}{HTML}{193F67}
+\usepackage[unicode,colorlinks,allcolors=links,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Calculations for a counterexample to Barratt's conjecture},
+  pdfsubject={James coefficients and the Adams spectral sequence of an extended square}}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}[lemma]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\RP}{\mathbb R\mathrm P}
+\newcommand{\HP}{\mathbb H\mathrm P}
+\newcommand{\SQ}{\mathrm{Sq}}
+\newcommand{\D}{\mathcal D_2}
+\newcommand{\sm}{\wedge}
+\newcommand{\cof}{\operatorname{cofib}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pt}{\pi^T}
+\newcommand{\word}[1]{\mathsf{#1}}
+\newcommand{\coef}[1]{[\word{#1}]}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\renewcommand{\theequation}{\arabic{equation}}
+\setlength{\emergencystretch}{1em}
+\setlength{\intextsep}{7pt plus 1pt minus 2pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\raggedbottom
+
+\title[Calculations for a counterexample]{Calculations for a counterexample\\ to Barratt's conjecture}
+\begin{document}
+\maketitle
+We give the calculations for Lemmas~1 and~2 and Proposition~4
+of \cite{Paper}. Both figures are in \cite{Paper}.
+
+\section{The coefficient in the James splitting}\label{app:words}
+Let $A=\Sigma^{19}\HP^2$, $Y=\cof(4\colon A\to A)$ and
+$P=S^{101}\cup_8 e^{102}$. Write $q\colon Y\to\Sigma A$ for the pinch.
+Let $S$ denote the sphere spectrum, $D=S/4$ and $C=S\cup_\nu e^4$,
+where $\nu$ is the stable Hopf map. Then
+$Y\simeq_{\rm st}\Sigma^{23}(D\sm C)$. Powers denote smash powers.
+For $f\colon P\to JY$, define
+\[
+  w=r_2 J(1\sm q)H_2 f\colon P\longrightarrow W^2,\qquad
+  W=Y\sm\Sigma A\simeq_{\rm st}\Sigma^{47}(D\sm C^2).
+\]
+Here $H_2$ lists pairs in lexicographic order and $r_n$ is the
+$n$th stable James projection. Write $e_{101},e_{102}$ for the
+cellular generators of $P$ in the indicated degrees.
+In $w_*e_{102}$ modulo two, let $w_{12}$ be the coefficient of the
+tensor with upper cells in the first two $C$-factors and bottom
+cells elsewhere.
+
+Over $\Z/4$, $H_*(JY)$ is the tensor algebra on primitive generators
+$\word a,\word b,\word c,\word d$ of degrees $23,24,27,28$.
+The integral cellular boundaries are $\partial\word b=4\word a$
+and $\partial\word d=4\word c$. Let $k$ be the coefficient of
+$\word{ccab}$ in $f_*e_{101}$. We prove $w_{12}=k\bmod2$.
+Write $[z]$ for the coefficient of $z$ in $f_*e_{102}$ and put
+\[
+ m=\coef{dcab},\qquad n=\coef{cdab}+\coef{cadb}+\coef{cabd}.
+\]
+
+Before applying $q$ to the second factor of each pair, the tensor
+defining $w_{12}$ is $\word{cd}\mid\word{ab}$. Terms with repeated
+or omitted inputs vanish by the reduced diagonal or the augmentation,
+respectively. The three disjoint pairings give
+\[
+ 12|34\ \leftrightarrow\ \word{cdab},\qquad
+ 13|24\ \leftrightarrow\ \word{cadb},\qquad
+ 14|23\ \leftrightarrow\ \word{cabd}.
+\]
+Thus $w_{12}=n\bmod 2$. Since $f_*e_{102}$ is primitive, its reduced
+coproduct has zero $\word{cab}\otimes\word d$ coefficient.
+All four insertions of $\word d$ have positive sign because
+$|\word d|$ is even. Hence
+\begin{equation}\label{shuffle}
+                         m+n=0\pmod4 .
+\end{equation}
+
+In the target of $r_4 f$ pinch the third and fourth $D$-factors
+and the first $C$-factor to their top cells. The resulting suspension
+shift is $92+2+4=98$. Since the dual of $P$ is $\Sigma^{-102}(S/8)$,
+we obtain a class in $\pi_4(B\sm C^3)$, where $B=(S/8)\sm D^2$.
+
+In the Atiyah--Hirzebruch spectral sequence for $C^3$ with
+coefficients in $B$, all three $4$-cells attach by $\nu$. Let
+$\nu_B$ be its image under the bottom inclusion $S\to B$.
+There are no intervening cells, so the first possible differential is
+\[
+ d_4\colon E^4_{4,0}=(\Z/4)^3\longrightarrow E^4_{0,3}=\pi_3B,
+ \qquad (a,b,c)\longmapsto(a+b+c)\nu_B .
+\]
+The bottom inclusion $S\to D$ sends $\nu\in\pi_3S_{(2)}=\Z/8$
+to a class of order four. The remaining bottom inclusions split
+since $4\id_D=0$ \cite[\S1]{Paper}, so $\nu_B$ also has order four.
+The top cell of $P$ is dual to the bottom cell of $S/8$.
+Since the cells of $C$ are even-dimensional, the three edge
+coordinates have the same sign. The $d_4$-cycle condition gives
+\begin{equation}\label{edge}
+             \coef{ccbb}+\coef{cadb}+\coef{cabd}=0\pmod4 .
+\end{equation}
+
+The Bockstein for $\Z/4\xrightarrow{4}\Z/16\to\Z/4$ sends
+$\word b,\word d$ to $\word a,\word c$, respectively, and $e_{102}$
+to $2e_{101}$. The signs in the derivation formula for $\word{ccab}$
+are $+,-,+$ by the degrees of the preceding factors. Hence by \eqref{edge},
+\[
+       2k=m-\coef{cdab}+\coef{ccbb}=m-n\pmod4 .
+\]
+Using \eqref{shuffle}, we get $2k=2n\bmod4$, hence $w_{12}=k\bmod2$.
+
+\clearpage
+\section{The gap in the sphere chart}\label{app:gap}
+From now on we use reduced homology and cohomology over $\F$.
+For the Steenrod algebra $\A$, write
+\[
+ E_2^{s,t}(V)=\Ext_{\A}^{s,t}(H^*V,\F),\qquad
+          (\text{stem},\text{filtration})=(t-s,s).
+\]
+The dashed box in Figure~1 records the vanishing
+\[
+ E_2^{s,s+k}(S)=0\qquad (46\leq k\leq55,\quad 0\leq s\leq3).
+\]
+In filtrations at most three, the sphere $E_2$-term is generated
+by the $h_i$ in stem $2^i-1$ and the $c_i$ in stem $11\cdot 2^i-3$
+\cite[Theorem~1.2]{Lin}. No $c_i$ lies in stems $46$ through $55$.
+A product of at most three $h_i$ in this range must contain exactly
+one $h_5$, since $3\cdot15=45$, $2\cdot31=62$ and $h_6$ has stem
+$63$. It must also contain $h_4$, since $31+2\cdot7=45$.
+The relation $h_4h_5=0$ proves the vanishing.
+
+In rows $0$ through $3$ of Figure~1, only $c_2$ in stem $41$ and
+$h_4^3=h_5h_3^2$ in stem $45$ are nonzero. The other candidate,
+$h_5h_3h_2$, vanishes since $h_2h_3=0$.
+
+The cells in degrees $47$ through $56$ of $(S/8)\sm W$ contribute
+the stems $102-j$ for $47\le j\le56$. The omitted $57$-cell would
+contribute $h_4^3$ in filtration three.
+
+\section{The source of the differential}\label{app:source}
+Set $U=\Sigma^{48}((S/2)\sm C^2)$ and $\D U=(U^2)_{hC_2}$, where
+$C_2$ swaps the factors. Then
+\[
+ E_2^{0,104}(\D U)=\F\{\xi,\zeta\},\qquad
+ \xi=ut+\ell r,\qquad \zeta=\ell^2+r^2 .
+\]
+On the lower Moore cell, $u,\ell,r,t$ have degrees $48,52,52,56$.
+The upper cell of $C$ occurs in the first factor for $\ell$ and
+the second for $r$. Primes denote the corresponding classes on
+the upper Moore cell.
+
+A basis for the homology of the extended square consists of
+unordered products of distinct basis elements and the Dyer--Lashof
+classes $Q^jz$ with $j\geq|z|$ \cite[Proposition~1.3 and \S4]{KM}.
+In particular, $Q^{|z|}z=z^2$. The Nishida relation is
+\begin{equation}\label{nish}
+ \SQ_*^d Q^j z=\sum_{e\geq0}\binom{j-d}{d-2e}
+                       Q^{j-d+e}\SQ_*^e z .
+\end{equation}
+All coefficients are taken modulo two, and $Q^jz=0$ for $j<|z|$.
+
+The Hopf attachment gives $\SQ_*^4\ell=\SQ_*^4r=u$, $\SQ_*^4t=\ell+r$ and
+$\SQ_*^8t=u$. The Moore attachment gives $\SQ_*^1 z'=z$.
+Put $q_j=Q^ju$ and $q'_j=Q^ju'$. In degree $104$,
+\[
+ H_{104}\D U=\F\{ut,\ell r,\ell^2,r^2,q_{56},q'_{55}\}.
+\]
+The transfer sends $xy$ to $x\otimes y+y\otimes x$.
+Both $Q$-classes come from the bottom cells of $C^2$, so neither
+contributes to $t\otimes u$.
+
+In filtration zero, $\Ext$ is the common kernel of the positive
+dual Steenrod squares. The first four basis elements are killed by
+$\SQ_*^1$ and $\SQ_*^2$. By \eqref{nish},
+\[
+ \SQ_*^1 q_{56}=q_{55},\qquad \SQ_*^1 q'_{55}=0,\qquad
+ \SQ_*^2 q'_{55}=\binom{53}{2}q'_{53}+q_{54}=q_{54}.
+\]
+Thus both $Q$-coefficients must vanish. For
+$z=A\,ut+B\,\ell r+C\,\ell^2+D\,r^2$, the Cartan formula gives
+\[
+ \SQ_*^4z=(A+B)u(\ell+r),\qquad
+ \SQ_*^8z=(A+B+C+D)u^2 .
+\]
+Since $\A$ is generated by the $\SQ^{2^i}$ and $\D U$ has no cells
+below degree $96$, these are the only remaining conditions.
+Hence $A=B$ and $C=D$, giving the basis $\xi,\zeta$.
+The coefficient of $t\otimes u$ after transfer is the
+$\xi$-coordinate, which is one precisely for $\xi$ and $\xi+\zeta$.
+
+\clearpage
+\section{A bar cycle detecting the target}\label{app:bar}
+We use a normalized bar cycle to detect the target in Figure~2,
+\[
+       a h_2^2\in E_2^{2,105}(\D U),\qquad a=Q^{49}u .
+\]
+Put $b=q'_{50}$. By \eqref{nish}, all positive dual squares kill $a$.
+On classes of degree at most $104$, the only positive dual squares
+with a nonzero $a$- or $b$-coefficient are
+\[
+ \SQ_*^1q_{50}=a,\qquad \SQ_*^2 b=a,\qquad
+ \SQ_*^2q'_{52}=b+q_{51}.
+\]
+By the Cartan formula, a product cannot contribute to either class.
+In \eqref{nish}, the possible coefficients of $a$ are $\binom{49}{d}$
+and $\binom{48}{d-2}$ for $1\leq d\leq7$, odd only for $d=1$ and
+$d=2$, respectively. For $b$ the coefficient is $\binom{50}{d}$
+for $1\leq d\leq5$, odd only for $d=2$.
+
+Let $y$ be dual to $a$. Then $y,\SQ^1y,\SQ^2y$ are dual to
+$a,q_{50},b$. The operation $\SQ^4$ kills all three, since the
+possible coefficients are $\binom{49}{4},\binom{50}{4},\binom{48}{2}$
+and $\binom{49}{2}$, all even. In the normalized bar complex
+$\overline{\A}^{\otimes *}\otimes H^*(\D U)$ consider
+\[
+ Z=\bigl([\SQ^4\mid\SQ^4]+[\SQ^3\mid\SQ^4\SQ^1]
+                 +[\SQ^2\mid\SQ^4\SQ^2]\bigr)y .
+\]
+The second factor in each bar term annihilates $y$. The products
+of the two factors sum to zero by the Adem relations
+\[
+ \SQ^4\SQ^4=\SQ^7\SQ^1+\SQ^6\SQ^2,\qquad
+ \SQ^3\SQ^4=\SQ^7,\qquad \SQ^2\SQ^4\SQ^2=\SQ^6\SQ^2 .
+\]
+Thus $Z$ is a cycle. Since $h_2$ is dual to $\SQ^4$ in the
+indecomposables, only the first term pairs with $a h_2^2$.
+The pairing is one, proving $a h_2^2\ne0$.
+
+\section{The same test in the lambda algebra}\label{app:lambda}
+We also verify $a h_2^2\ne0$ in the lambda algebra used by
+\texttt{charts.py}. In $H_*(\D U)\otimes\Lambda$, the monomial
+$z\lambda_{i_1}\cdots\lambda_{i_s}$ has stem $|z|+\sum i_j$
+and filtration $s$. We use admissible words, with $i_{j+1}\leq2i_j$,
+and the formulas \cite[\S\S1--2]{Lin}
+\begin{align*}
+ \partial(z\theta)&=z\,\partial\theta+
+       \sum_{d>0}(\SQ_*^d z)\lambda_{d-1}\theta,\\
+ \partial\lambda_i&=\sum_{j\geq0}\binom{i-j-1}{j+1}
+                    \lambda_{i-j-1}\lambda_j,\\
+ \lambda_i\lambda_{2i+1+m}
+    &=\sum_{j\geq0}\binom{m-j-1}{j}
+       \lambda_{i+m-j}\lambda_{2i+1+j}\qquad(m\geq0).
+\end{align*}
+A negative upper index gives zero. This complex computes the Adams
+$E_2$-page. Right multiplication by $\lambda_{2^i-1}$ induces
+multiplication by $h_i$.
+
+The target is represented by $a\lambda_3^2$. Define $\varphi$ to
+be the sum of the coefficients of
+\[
+ a\lambda_3^2,\qquad a\lambda_4\lambda_2,\qquad b\lambda_3\lambda_1 .
+\]
+For $96\le j\le104$ the dimensions of $H_j\D U$ are
+$1,2,2,2,4,6,4,2,6$. Of the $29$ possible sources
+$z\lambda_{104-|z|}$, only four can contribute to these coordinates
+by \S\ref{app:bar}. For these we use $\partial\lambda_7=0$,
+$\partial\lambda_5=\lambda_3\lambda_1$ and
+\[
+ \lambda_0\lambda_6=\lambda_5\lambda_1+\lambda_4\lambda_2+\lambda_3^2,
+ \quad \lambda_1\lambda_5=\lambda_3^2,\quad \lambda_1\lambda_3=0.
+\]
+Their boundaries have coordinates
+\[
+\begin{array}{c|cccc}
+ &a\lambda_7&q_{50}\lambda_6&b\lambda_5&q'_{52}\lambda_3\\ \hline
+ \rule{0pt}{2.6ex}\text{coordinates}&(0,0,0)&(1,1,0)&(1,0,1)&(0,0,0).
+\end{array}
+\]
+Thus $\varphi$ vanishes on every boundary and
+$\varphi(a\lambda_3^2)=1$.
+
+\clearpage
+\section{The six classes in the target bidegree}\label{app:rank}
+At $t=105$ filter the complex of \S\ref{app:lambda} by $j=|z|-96$.
+The differential $\partial_r$ lowers $j$ by $r$ and raises $s$ by
+one. The first page has one copy of the sphere $\Ext$ per cell.
+The sphere classes in rows $1,2,3$ are
+\[
+\begin{array}{c|ccccccccc}
+ s\backslash j&0&1&2&3&4&5&6&7&8\\ \hline
+ 1&&h_3&&&&h_2&&h_1&h_0\\
+ 2&h_0h_3&h_2^2&&&h_0h_2&h_1^2&&h_0^2&\\
+ 3&&&&h_1^3&&&h_0^3&&
+\end{array}
+\]
+Each entry has multiplicity $\dim H_{96+j}\D U$, which is six
+for $h_1^2$ in column $5$.
+
+The differential $\partial_1=\SQ_*^1 h_0$ into row two has ranks
+$1,3,1$ from columns $1,5,8$, respectively. The differential out of
+row two has rank one in each of columns $4,7$. These ranks follow
+from the Cartan formula, $\SQ_*^1 z'=z$,
+$\SQ_*^1Q^jz=(j-1)Q^{j-1}z$ and the relations
+$h_0h_1=h_0h_2^2=0$, $h_0^2h_2=h_1^3$.
+On the second page, row two has two classes in column $1$ and
+six in column $5$.
+
+The incoming and outgoing $\partial_2$ differentials for row two
+both have rank one.
+\[
+ q'_{54}h_1\longmapsto q_{53}h_1^2,\qquad
+ q'_{52}h_1^2\longmapsto q'_{50}h_1^3 .
+\]
+On these representatives the first-order terms vanish since
+$\lambda_0\lambda_1=0$. We have $\SQ_*^2 q'_{54}=q_{53}$ and
+$\SQ_*^2 q'_{52}=q'_{50}+q_{51}$. The term $q_{51}h_1^3$ equals
+$\partial_1(q_{52}h_0h_2)$.
+
+No remaining class in row three can receive a higher differential
+from row two. For incoming differentials, consider row one.
+Column $8$ vanishes on the second page because the image of
+$\SQ_*^1$ from degree $105$ contains $q'_{55},ut,\ell r,\ell^2,r^2$.
+In column $7$, $\partial_2(q_{57})=q_{55}h_1$.
+In column $5$ the $\partial_1$-kernel has representatives
+$q_{53}\lambda_3$ and $(uz'+u'z)\lambda_3$ for $z=\ell,r$.
+These are cycles in the full complex by \eqref{nish}, the Cartan
+formula and $\lambda_1\lambda_3=0$. No higher differential can
+start in column $1$. Thus $\dim E_2^{2,105}(\D U)=2+6-1-1=6$.
+
+\section{Reproducing the charts}\label{app:charts}
+Let $Z,B$ denote cycles and boundaries in \S\ref{app:lambda}.
+The number of dots in each bidegree is $\dim Z-\dim B$.
+Multiplication by $h_i$ has rank
+$\dim(B'+Z\lambda_{2^i-1})-\dim B'$, where $B'$ denotes the
+boundaries in the target.
+
+In the source directory run \texttt{python charts.py} followed by
+\texttt{python verify.py}. Both require only Python 3.9 or later.
+
+\smallskip
+\noindent\textit{Figure 1.} The file \texttt{sphere.json} contains stable
+$S^{64}$ data from \cite[Data 2.3--2.4]{Baer}. The script
+\texttt{charts.py} verifies all $64$ bidegrees in the lowest four
+rows using the lambda algebra.
+
+\smallskip
+\noindent\textit{Figure 2.} The script \texttt{verify.py} checks
+\S\ref{app:words} and recomputes the chart with the normalized bar
+complex over the same Steenrod module. Both computations agree on
+all $44$ dimensions and all $87$ ranks of multiplication by
+$h_0,h_1,h_2$, including zero ranks. Only selected products are drawn.
+
+In internal degree $105$, subtracting the incoming and outgoing
+ranks from the dimension in filtration two gives
+\[
+ \underbrace{59-19-34}_{\text{lambda complex}}
+       = 6 =
+ \underbrace{220-161-53}_{\text{bar complex}} .
+\]
+This agrees with \S\ref{app:rank}. The geometric proof of
+$d_2(\xi)=a h_2^2$ is in \cite[Proposition~4]{Paper}.
+
+\begin{thebibliography}{AWW}
+\setlength{\itemsep}{2.3pt}\setlength{\parskip}{0pt}\raggedright
+\bibitem[B]{Baer}
+J.~F.~Baer,
+\href{https://arxiv.org/abs/2609.23984}{Automated proofs of unstable Adams differentials},
+arXiv:2609.23984 (2026). \href{https://github.com/jfbaer/adams-ehp/tree/main/data}{Data}.
+
+\bibitem[KM]{KM}
+N.~J.~Kuhn and J.~B.~McCarty,
+\href{https://doi.org/10.2140/agt.2013.13.687}{The mod $2$ homology of infinite loopspaces},
+\emph{Algebr. Geom. Topol.} \textbf{13} (2013), 687--745.
+
+\bibitem[L]{Lin}
+W.-H.~Lin,
+\href{https://doi.org/10.1016/j.topol.2007.11.003}{$\Ext^{4,*}_{\A}(\Z/2,\Z/2)$ and $\Ext^{5,*}_{\A}(\Z/2,\Z/2)$},
+\emph{Topology Appl.} \textbf{155} (2008), 459--496.
+
+\bibitem[P]{Paper}
+\emph{A counterexample to Barratt's conjecture}.
+Accompanying paper.
+\end{thebibliography}
+
+\end{document}

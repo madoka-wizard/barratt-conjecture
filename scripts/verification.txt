@@ -1,0 +1,60 @@
+James words: 36 degree-102 words. Pairings, shuffle, edge and signs agree.
+Residue pairs modulo four: [(1, 3), (3, 1)]
+Figure 2. Lambda and bar values checked separately for each entry.
+A dash indicates that the target is outside the window.
+stem  s  dim  rank_h0 rank_h1 rank_h2
+  96  0    1        0       0       0
+  97  0    1        0       1       1
+  98  0    0        0       0       0
+  99  0    1        0       0       1
+ 100  0    1        0       1       0
+ 101  0    2        2       2       1
+ 102  0    0        0       0       0
+ 103  0    1        0       1       0
+ 104  0    2        1       1       -
+ 105  0    2        1       2       -
+ 106  0    0        0       -       -
+  96  1    0        0       0       0
+  97  1    0        0       0       0
+  98  1    2        0       1       0
+  99  1    0        0       0       0
+ 100  1    1        0       0       1
+ 101  1    3        0       0       1
+ 102  1    5        0       4       1
+ 103  1    1        1       1       1
+ 104  1    2        1       1       -
+ 105  1    3        1       1       -
+ 106  1    6        0       -       -
+  96  2    0        0       0       0
+  97  2    0        0       0       0
+  98  2    0        0       0       0
+  99  2    1        0       1       0
+ 100  2    1        1       0       0
+ 101  2    0        0       0       0
+ 102  2    0        0       0       0
+ 103  2    6        0       2       0
+ 104  2    4        2       3       -
+ 105  2    1        0       0       -
+ 106  2    2        0       -       -
+  96  3    0        -       -       -
+  97  3    0        -       -       -
+  98  3    0        -       -       -
+  99  3    0        -       -       -
+ 100  3    1        -       -       -
+ 101  3    0        -       -       -
+ 102  3    0        -       -       -
+ 103  3    0        -       -       -
+ 104  3    3        -       -       -
+ 105  3    4        -       -       -
+ 106  3    0        -       -       -
+Bar vs lambda: 44 dimensions and 87 multiplication ranks agree.
+Bar cycle survives modulo boundaries. At internal degree 105:
+  s = 1 : normalized bar dimension 63 rank out 8
+  s = 2 : normalized bar dimension 220 rank out 53
+  s = 3 : normalized bar dimension 398 rank out 161
+  Lambda differential from filtration 1 cumulative ranks [1, 2, 4, 6, 10, 13, 17, 18, 19]
+  Lambda differential from filtration 2 cumulative ranks [3, 11, 17, 21, 26, 33, 33, 34, 34]
+  s = 0 : ranks by (r, source cell j) for r > 0 {(1, 9): 5, (2, 9): 1, (4, 9): 1, (8, 9): 1}
+  s = 1 : ranks by (r, source cell j) for r > 0 {(1, 1): 1, (1, 5): 3, (1, 8): 1, (2, 7): 1}
+  s = 2 : ranks by (r, source cell j) for r > 0 {(1, 4): 1, (1, 7): 1, (2, 5): 1}
+These checks do not determine an Adams differential.

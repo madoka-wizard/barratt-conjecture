@@ -1,0 +1,16 @@
+/.lake/
+/lake-packages/
+/.venv/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db
+
+/paper/*
+!/paper/barratt-conjecture.tex
+!/paper/barratt-conjecture.pdf
+!/paper/barratt-calculations.tex
+!/paper/barratt-calculations.pdf
+!/paper/sphere-chart.tex
+!/paper/square-chart.tex
